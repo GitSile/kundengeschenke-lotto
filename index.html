@@ -287,7 +287,7 @@ const A_PULL = T_SPIN + 0.6 * T_EXIT, END = T_SPIN + T_EXIT;
 // Kugel: sammeln am Ausgang, durch den Kragen, Rinne hinab, in den Becher (Anteile von T_EXIT)
 const X_GATHER = 0.15, X_SINK = 0.29, X_CHUTE = 0.32;
 const C = {x: 188, y: 170, R: 125, RI: 119};
-const EXIT_U = {x: Math.cos(0.794), y: Math.sin(0.794)}, HOLD = {x: 410.95, y: 307.5, r: 11.5}, CRANK = {x: 355.4, y: 170.8};
+const EXIT_U = {x: Math.cos(0.794), y: Math.sin(0.794)}, HOLD = {x: 410.95, y: 307.5, r: 11.5}, HOLD_BIG = {y: 299, r: 24}, CRANK = {x: 355.4, y: 170.8};
 const ARM_X = 230, ARM_REST = 100, ARM_IN = 262, ARM_TOP = 96, ARM_OUT = -30, CARD = {x: 230, y: 58, s: 0.9};
 
 const $ = id => document.getElementById(id);
@@ -356,6 +356,18 @@ const ROLL = (() => {
   const end = railB.getPointAtLength(b), pre = railB.getPointAtLength(b - 1), sh = a + b;
   return {a, b, tc, v1, v0: 0.45 * v1, end, dir: {x: end.x - pre.x, y: end.y - pre.y}, reff: sh / (2 * Math.PI * Math.max(1, Math.round(sh / (2 * Math.PI * HOLD.r))))};
 })();
+// Kugel im Becher: nach dem Ausrollen gross machen, damit die Zahl gut lesbar ist (unten bleibt sie im Becher)
+const heldTransform = w => `translate(${HOLD.x} ${lerp(HOLD.y, HOLD_BIG.y, w).toFixed(2)}) scale(${lerp(1, HOLD_BIG.r / HOLD.r, w).toFixed(3)})`;
+function growHeld(el) {
+  const t0 = performance.now() / 1000 + (RM ? 0 : 0.15), D = RM ? 0.01 : 0.45;
+  const step = () => {
+    if (!el.isConnected || heldEl !== el) return;
+    const u = clamp((performance.now() / 1000 - t0) / D);
+    el.setAttribute('transform', heldTransform(eback(u)));
+    if (u < 1) requestAnimationFrame(step);
+  };
+  step();
+}
 function rollAt(tau) {
   const R = ROLL;
   let s;
@@ -544,7 +556,7 @@ function idleScene() {
   if (heldEl) { heldEl.remove(); heldEl = null; }
   if (last) {
     heldEl = makeBall(last.ball, HOLD.r);
-    heldEl.setAttribute('transform', `translate(${HOLD.x} ${HOLD.y})`);
+    heldEl.setAttribute('transform', heldTransform(1));
     outLayer.append(heldEl);
     setArm(ARM_X, ARM_OUT);
     setCardText(nameOf(last.pid)); cardPid = last.pid;
@@ -623,7 +635,7 @@ function animate(t) {
 }
 function reveal() {
   const o = anim.out;
-  if (o) { if (!o.chute) { outLayer.append(o.el); sizeBall(o.el, HOLD.r); } o.el.setAttribute('transform', `translate(${HOLD.x} ${HOLD.y})`); heldEl = o.el; }
+  if (o) { if (!o.chute) { outLayer.append(o.el); sizeBall(o.el, HOLD.r); } o.el.setAttribute('transform', heldTransform(0)); heldEl = o.el; growHeld(o.el); }
   if (anim.held) anim.held.remove();
   setArm(ARM_X, ARM_OUT);
   showFrame(6, true);
