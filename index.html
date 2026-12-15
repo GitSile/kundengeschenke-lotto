@@ -127,13 +127,15 @@ input[type=number]{width:84px;height:44px;text-align:center}
         <linearGradient id="gBrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#d3e5ee"/><stop offset="1" stop-color="#86a9bd"/></linearGradient>
         <linearGradient id="gBrassH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#86a9bd"/><stop offset=".45" stop-color="#ffffff"/><stop offset="1" stop-color="#9dbccd"/></linearGradient>
         <radialGradient id="gGlass" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".03"/><stop offset=".8" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".22"/></radialGradient>
-      <clipPath id="cCup" clipPathUnits="userSpaceOnUse"><path d="M389.7 310.3 A21.2 5.1 0 0 0 432.1 310.3 L441 310.3 L441 348 L381 348 L381 310.3 Z"/></clipPath>
+      <clipPath id="cGlassOut" clipPathUnits="userSpaceOnUse"><circle cx="188" cy="170" r="124"/></clipPath>
+      <clipPath id="cChute" clipPathUnits="userSpaceOnUse"><path d="M-4 580 L596 -20 L996 380 L396 980 Z"/></clipPath>
       </defs>
       <ellipse cx="190" cy="369" rx="192" ry="10" fill="#000" opacity=".28"/>
       <ellipse cx="411" cy="356" rx="28" ry="5" fill="#000" opacity=".28"/>
       <circle cx="188" cy="170" r="128" fill="url(#gGlass)"/>
       <image href="img/trommel.webp" x="0.24" y="29.27" width="436.3" height="337.2"/>
       <g id="balls"></g>
+      <g id="outIn" clip-path="url(#cGlassOut)"></g>
       <g fill="none" stroke="#d3e5ee" stroke-width="1.8" opacity=".7">
         <ellipse id="m0" cx="188" cy="170" rx="124" ry="124"/>
         <ellipse id="m1" cx="188" cy="170" rx="124" ry="62"/>
@@ -142,9 +144,10 @@ input[type=number]{width:84px;height:44px;text-align:center}
       </g>
       <path d="M103 86 A118 118 0 0 1 199 50" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="5" stroke-linecap="round"/>
       <g id="crank"><image href="img/kurbel.webp" x="348.84" y="164.57" width="57.73" height="39.36"/></g>
-      <path id="rail" d="M298 277 C 306 288 318 298 334 305 S 368 317 387 320" fill="none" stroke="none"/>
-      <g id="out"></g>
-      <image href="img/trommel.webp" x="0.24" y="29.27" width="436.3" height="337.2" clip-path="url(#cCup)"/>
+      <path id="railA" d="M286.92 270.51 C288.27 271.40 292.96 274.38 295.04 275.85 C297.13 277.32 297.96 278.19 299.42 279.35 C300.87 280.52 302.33 281.69 303.78 282.84 C305.23 283.99 306.68 285.15 308.11 286.25 C309.55 287.36 310.97 288.44 312.39 289.47 C313.82 290.49 315.23 291.46 316.65 292.39 C318.07 293.32 319.49 294.19 320.91 295.06 C322.34 295.92 323.78 296.76 325.20 297.58 C326.63 298.39 328.05 299.18 329.47 299.92 C330.90 300.67 332.32 301.37 333.74 302.06 C335.16 302.74 336.59 303.40 338.02 304.03 C339.44 304.67 340.85 305.28 342.27 305.84 C343.69 306.41 345.10 306.93 346.52 307.44 C347.94 307.94 349.37 308.42 350.80 308.88 C352.23 309.34 353.67 309.79 355.10 310.22 C356.53 310.65 357.96 311.07 359.37 311.45 C360.79 311.83 362.20 312.19 363.61 312.51 C365.02 312.83 366.42 313.10 367.84 313.36 C369.25 313.61 370.68 313.84 372.11 314.05 C373.53 314.26 374.96 314.47 376.37 314.64 C377.79 314.81 379.19 314.95 380.62 315.06 C382.04 315.18 384.21 315.29 384.93 315.33" fill="none" stroke="none"/>
+      <path id="railB" d="M384.93 315.33 C 392 315.6 401 308 410.95 307.5" fill="none" stroke="none"/>
+      <g id="out" clip-path="url(#cChute)"></g>
+      <image href="img/trommel-vorne.webp" x="0.24" y="29.27" width="436.3" height="337.2"/>
     </svg>
   </figure>
   <figure>
@@ -245,10 +248,11 @@ const KEY = 'geschenk-lotto-v1';
 const NS = 'http://www.w3.org/2000/svg';
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const T_SPIN = RM ? 0.8 : 3.5, T_EXIT = RM ? 0.8 : 2;
-const A_NEAR = 0.3 * T_SPIN, A_DIVE = 0.44 * T_SPIN, A_GRAB = 0.8 * T_SPIN, A_PULL = T_SPIN + 0.6 * T_EXIT, END = T_SPIN + T_EXIT;
-const B_GATE = T_SPIN + 0.15 * T_EXIT, B_RAIL = T_SPIN + 0.85 * T_EXIT;
+const A_PULL = T_SPIN + 0.6 * T_EXIT, END = T_SPIN + T_EXIT;
+// Kugel: sammeln am Ausgang, durch den Kragen, Rinne hinab, in den Becher (Anteile von T_EXIT)
+const X_GATHER = 0.15, X_SINK = 0.29, X_CHUTE = 0.32;
 const C = {x: 188, y: 170, R: 125, RI: 119};
-const GATE = {x: 298, y: 277}, HOLD = {x: 411, y: 300, r: 24}, CRANK = {x: 355.4, y: 170.8};
+const EXIT_U = {x: Math.cos(0.794), y: Math.sin(0.794)}, HOLD = {x: 410.95, y: 307.5, r: 11.5}, CRANK = {x: 355.4, y: 170.8};
 const ARM_X = 230, ARM_REST = 100, ARM_IN = 262, ARM_TOP = 96, ARM_OUT = -30, CARD = {x: 230, y: 58, s: 0.9};
 
 const $ = id => document.getElementById(id);
@@ -308,11 +312,26 @@ function pick() {
 }
 
 /* ---------- Trommel ---------- */
-const ballLayer = $('balls'), outLayer = $('out');
+const ballLayer = $('balls'), outLayer = $('out'), outIn = $('outIn');
 const meridians = [$('m0'), $('m1'), $('m2')];
-const crank = $('crank'), rail = $('rail');
-const railLen = rail.getTotalLength();
-const railEnd = rail.getPointAtLength(railLen);
+const crank = $('crank'), railA = $('railA'), railB = $('railB');
+// Rollprofil: in der Rinne gleichmässig schneller werdend, im Becher kurz über die Mitte hinaus und zurück
+const ROLL = (() => {
+  const a = railA.getTotalLength(), b = railB.getTotalLength(), q = (a / b) / 3.4086, tc = q / (1 + q), v1 = a / (0.725 * tc);
+  const end = railB.getPointAtLength(b), pre = railB.getPointAtLength(b - 1), sh = a + b;
+  return {a, b, tc, v1, v0: 0.45 * v1, end, dir: {x: end.x - pre.x, y: end.y - pre.y}, reff: sh / (2 * Math.PI * Math.max(1, Math.round(sh / (2 * Math.PI * HOLD.r))))};
+})();
+function rollAt(tau) {
+  const R = ROLL;
+  let s;
+  if (tau < R.tc) s = R.v0 * tau + 0.5 * (R.v1 - R.v0) / R.tc * tau * tau;
+  else s = R.a + R.b * eback((tau - R.tc) / (1 - R.tc));
+  let pt;
+  if (s <= R.a) pt = railA.getPointAtLength(Math.max(0, s));
+  else if (s <= R.a + R.b) pt = railB.getPointAtLength(s - R.a);
+  else { const e = s - R.a - R.b; pt = {x: R.end.x + R.dir.x * e, y: R.end.y + R.dir.y * e}; }
+  return {x: pt.x, y: pt.y, rot: s / R.reff * 57.2958};
+}
 let balls = [], rb = 20, phase = 0, sleeping = false, quiet = 0;
 
 function makeBall(n, r) {
@@ -400,7 +419,7 @@ const omegaAt = t => t >= T_SPIN ? 0 : 5 * Math.min(1, t / 0.4, (T_SPIN - t) / 0
 const arm = $('arm'), card = $('card'), cardName = $('cardName');
 function setArm(x, y, r) { armY = y; arm.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${r.toFixed(2)} 0 -300)`); }
 // Bildfolge des Arms (18 Posen), 4 = Zettel greifen, 5 = Zettel halten, 6 = locker, 16 = fast gegriffen, 17 = schliessend
-const armFrames = [...arm.querySelectorAll('.af')], FRAME_FADE = 0.04;
+const armFrames = [...arm.querySelectorAll('.af')], FRAME_FADE = 0.12;
 const POSE = {L: [1, 7, 14], R: [2, 8, 15], U: [3, 9, 11, 17], D: [0, 6, 10, 12, 13]};
 let frameCur = 6, framePrev = -1, frameAt = 0;
 function showFrame(f, instant) {
@@ -411,27 +430,48 @@ function showFrame(f, instant) {
   armFrames.forEach((el, i) => el.setAttribute('opacity', i === frameCur ? u.toFixed(2) : (i === framePrev && u < 1 ? 1 : 0)));
   if (u >= 1) framePrev = -1;
 }
-// Kurzes, schnelles Wühlen: kleine Griffe in alle Richtungen, dazu alle 70–110 ms eine neue Handhaltung
-function rummagePlan(t0, t1) {
-  const P = [{t: t0, x: 0, y: ARM_IN, r: 0}], F = [];
-  let t = t0;
-  while (t1 - t > 0.1) {
-    t = Math.min(t1, t + 0.13 + Math.random() * 0.09);
-    if (t1 - t < 0.1) t = t1;
-    const x = (Math.random() * 2 - 1) * 16, y = ARM_IN - 2 - Math.random() * 40;
-    P.push({t, x, y, r: -x * 0.2 + (Math.random() * 2 - 1) * 1.5});
+// Ruhige Armbewegung: eine durchgehende Kurve (ohne Stopps) durch wenige Stellungen.
+// Im Sack ist die Hand kaum zu sehen, deshalb schwingt der Unterarm langsam hin und her.
+function armPlan(y0) {
+  const T = T_SPIN, R = a => (Math.random() * 2 - 1) * a, side = Math.random() < .5 ? -1 : 1;
+  const K = [
+    {t: 0, x: 0, y: y0, r: 0, stop: 1},
+    {t: 0.26 * T, x: -side * 3, y: ARM_REST + 14, r: side * 0.8},
+    {t: 0.42 * T, x: side * 3, y: ARM_IN - 10, r: -side * 0.8}
+  ];
+  let sd = side;
+  for (const f of [0.535, 0.655, 0.765]) {
+    const x = sd * (8 + Math.random() * 5);
+    K.push({t: (f + R(0.012)) * T, x, y: ARM_IN - 6 - Math.random() * 20, r: -x * 0.3 + R(0.6)});
+    sd = -sd;
   }
-  let ft = t0, prev = 6, k = 0;
-  while (ft < t1) {
-    while (k < P.length - 2 && P[k + 1].t <= ft) k++;
-    const dx = P[k + 1].x - P[k].x, dy = P[k + 1].y - P[k].y;
+  K.push({t: 0.86 * T, x: R(2), y: ARM_IN + 4, r: 0});
+  K.push({t: T, x: 0, y: ARM_IN + 2, r: 0, stop: 1});
+  K.push({t: A_PULL, x: -2, y: ARM_TOP, r: 0.8});
+  K.push({t: END, x: 0, y: ARM_OUT, r: 0, stop: 1});
+  // Handhaltung: locker, über dem Sack öffnen, im Sack selten wechseln, greifen, halten, loslassen
+  const F = [{t: 0, f: 6}, {t: 0.3 * T, f: 0}];
+  let prev = 0;
+  for (let k = 2; k < 6; k++) {
+    const dx = K[k + 1].x - K[k].x, dy = K[k + 1].y - K[k].y;
     const set = Math.abs(dx) > Math.abs(dy) * 0.8 ? (dx < 0 ? POSE.L : POSE.R) : (dy < 0 ? POSE.U : POSE.D);
     let f = set[Math.floor(Math.random() * set.length)];
     if (f === prev) f = set[(set.indexOf(f) + 1) % set.length];
-    F.push({t: ft, f}); prev = f;
-    ft += 0.07 + Math.random() * 0.04;
+    F.push({t: K[k].t + 0.08, f}); prev = f;
   }
-  return {P, F};
+  F.push({t: 0.86 * T, f: 16}, {t: 0.94 * T, f: 4}, {t: T, f: 5}, {t: A_PULL, f: 17});
+  return {K, F};
+}
+// Hermite-Kurve durch die Stellungen, Tempo stetig (Catmull-Rom), an Stopp-Punkten Tempo 0
+function armAt(K, t) {
+  if (t <= K[0].t) return K[0];
+  const n = K.length - 1;
+  if (t >= K[n].t) return K[n];
+  let k = 0; while (k < n - 1 && K[k + 1].t <= t) k++;
+  const a = K[k], b = K[k + 1], h = b.t - a.t, s = (t - a.t) / h, s2 = s * s, s3 = s2 * s;
+  const tan = (i, c) => (i === 0 || i === n || K[i].stop) ? 0 : (K[i + 1][c] - K[i - 1][c]) / (K[i + 1].t - K[i - 1].t);
+  const v = c => (2 * s3 - 3 * s2 + 1) * a[c] + (s3 - 2 * s2 + s) * h * tan(k, c) + (-2 * s3 + 3 * s2) * b[c] + (s3 - s2) * h * tan(k + 1, c);
+  return {x: v('x'), y: v('y'), r: v('r')};
 }
 function setCardText(name) {
   cardName.textContent = name;
@@ -471,7 +511,7 @@ function draw() {
   const d = {ball: p[rnd(p.length)], pid: who.id, at: Date.now()};
   S.draws.push(d);
   save();
-  anim = {draw: d, t0: performance.now(), exited: false, cardSet: false, yStart: armY, cardWas: cardPid !== null, held: heldEl, out: null, plan: rummagePlan(A_DIVE, A_GRAB)};
+  anim = {draw: d, t0: performance.now(), exited: false, cardSet: false, cardWas: cardPid !== null, held: heldEl, out: null, plan: armPlan(armY)};
   heldEl = null;
   syncDrum();
   render();
@@ -483,23 +523,9 @@ function animate(t) {
     else { anim.held.remove(); anim.held = null; }
   }
   // Arm
-  let x = ARM_X, y, r = 0, f = 6;
-  const {P, F} = anim.plan;
-  if (t < A_NEAR) y = lerp(anim.yStart, ARM_REST, eio(t / A_NEAR)) + 3 * Math.sin(t * 6);
-  else if (t < A_DIVE) { y = lerp(ARM_REST, ARM_IN, eio((t - A_NEAR) / (A_DIVE - A_NEAR))); f = 0; }
-  else if (t < A_GRAB) {
-    let k = 0; while (k < P.length - 2 && P[k + 1].t <= t) k++;
-    const a = P[k], b = P[k + 1], u = eio(clamp((t - a.t) / (b.t - a.t)));
-    x = ARM_X + lerp(a.x, b.x, u); y = lerp(a.y, b.y, u); r = lerp(a.r, b.r, u);
-    let j = 0; while (j < F.length - 1 && F[j + 1].t <= t) j++;
-    f = F[j].f;
-  } else if (t < T_SPIN) {
-    // tief greifen und den Zettel fassen
-    const e = P[P.length - 1], u = eio((t - A_GRAB) / (T_SPIN - A_GRAB));
-    x = ARM_X + lerp(e.x, 0, u); y = lerp(e.y, ARM_IN + 4, u) - 6 * Math.sin(Math.PI * u); r = lerp(e.r, 0, u);
-    f = u < 0.45 ? 16 : 4;
-  } else if (t < A_PULL) { y = lerp(ARM_IN + 4, ARM_TOP, eio((t - T_SPIN) / (A_PULL - T_SPIN))); f = 5; }
-  else { y = lerp(ARM_TOP, ARM_OUT, eio((t - A_PULL) / (END - A_PULL))); f = 17; }
+  const {K, F} = anim.plan, q = armAt(K, t);
+  let j = 0; while (j < F.length - 1 && F[j + 1].t <= t) j++;
+  const x = ARM_X + q.x, y = q.y, r = q.r, f = F[j].f;
   setArm(x, y, r);
   showFrame(f);
   // Zettel
@@ -514,32 +540,34 @@ function animate(t) {
   if (t >= T_SPIN && !anim.exited) {
     anim.exited = true;
     const i = balls.findIndex(b => b.n === d.ball);
-    let el, x0 = GATE.x, y0 = GATE.y;
+    const ex = C.x + EXIT_U.x * (C.RI - rb - 1), ey = C.y + EXIT_U.y * (C.RI - rb - 1);
+    let el, x0 = ex, y0 = ey;
     if (i >= 0) { el = balls[i].el; x0 = balls[i].x; y0 = balls[i].y; balls.splice(i, 1); }
     else el = makeBall(d.ball, rb);
-    outLayer.append(el);
-    anim.out = {el, x0, y0, r: rb, turns: Math.max(1, Math.round(railLen / (2 * Math.PI * rb)))};
+    outIn.append(el);
+    anim.out = {el, x0, y0, ex, ey, rd: rb, chute: false};
     sleeping = false;
   }
   if (anim.out) {
-    const o = anim.out;
-    let bx, by, rot = 0, sc = 1;
-    if (t < B_GATE) { const u = eio((t - T_SPIN) / (B_GATE - T_SPIN)); bx = lerp(o.x0, GATE.x, u); by = lerp(o.y0, GATE.y, u); }
-    else if (t < B_RAIL) {
-      const u = (t - B_GATE) / (B_RAIL - B_GATE), s = railLen * eio(u), pt = rail.getPointAtLength(s);
-      bx = pt.x; by = pt.y; rot = (s / railLen) * o.turns * 360;
+    const o = anim.out, u = (t - T_SPIN) / T_EXIT;
+    let bx, by, rot = 0;
+    if (u < X_GATHER) { const w = eio(u / X_GATHER); bx = lerp(o.x0, o.ex, w); by = lerp(o.y0, o.ey, w); }
+    else if (u < X_SINK) {
+      // durch die Öffnung hinter den Ring abtauchen
+      const w = (u - X_GATHER) / (X_SINK - X_GATHER), k = (2 * o.rd + 8) * w * w;
+      bx = o.ex + EXIT_U.x * k; by = o.ey + EXIT_U.y * k;
     } else {
-      const u = (t - B_RAIL) / (END - B_RAIL);
-      bx = lerp(railEnd.x, HOLD.x, eout(u)); by = lerp(railEnd.y, HOLD.y, eout(u));
-      sc = lerp(1, HOLD.r / o.r, eback(u)); rot = 0;
+      if (!o.chute) { o.chute = true; outLayer.append(o.el); sizeBall(o.el, HOLD.r); }
+      const p = rollAt(clamp((u - X_CHUTE) / (1 - X_CHUTE)));
+      bx = p.x; by = p.y; rot = p.rot;
     }
-    o.el.setAttribute('transform', `translate(${bx.toFixed(1)} ${by.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${sc.toFixed(3)})`);
+    o.el.setAttribute('transform', `translate(${bx.toFixed(2)} ${by.toFixed(2)}) rotate(${rot.toFixed(1)})`);
   }
   if (t >= END) reveal();
 }
 function reveal() {
   const o = anim.out;
-  if (o) { o.el.setAttribute('transform', `translate(${HOLD.x} ${HOLD.y}) scale(${(HOLD.r / o.r).toFixed(3)})`); heldEl = o.el; }
+  if (o) { if (!o.chute) { outLayer.append(o.el); sizeBall(o.el, HOLD.r); } o.el.setAttribute('transform', `translate(${HOLD.x} ${HOLD.y})`); heldEl = o.el; }
   if (anim.held) anim.held.remove();
   setArm(ARM_X, ARM_OUT, 0);
   showFrame(6, true);
