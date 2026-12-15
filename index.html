@@ -153,30 +153,65 @@ input[type=number]{width:84px;height:44px;text-align:center}
   <figure>
     <svg id="sack" viewBox="0 0 460 400" role="img" aria-label="Sack mit Namenszetteln und Hand, die einen Namen zieht">
       <defs>
+        <clipPath id="kUp" clipPathUnits="userSpaceOnUse"><rect x="-55" y="-411" width="110" height="160"/></clipPath>
+        <clipPath id="kX0" clipPathUnits="userSpaceOnUse"><rect x="-55" y="-517" width="110" height="112"/></clipPath>
+        <clipPath id="kX1" clipPathUnits="userSpaceOnUse"><rect x="-55" y="-622" width="110" height="110"/></clipPath>
+        <clipPath id="kX2" clipPathUnits="userSpaceOnUse"><rect x="-55" y="-727" width="110" height="110"/></clipPath>
+        <clipPath id="kA0" clipPathUnits="userSpaceOnUse"><rect x="-55" y="-211.8" width="110" height="8.6"/></clipPath>
+        <clipPath id="kA1" clipPathUnits="userSpaceOnUse"><rect x="-55" y="-216.8" width="110" height="8.6"/></clipPath>
+        <clipPath id="kA2" clipPathUnits="userSpaceOnUse"><rect x="-55" y="-221.8" width="110" height="8.6"/></clipPath>
+        <clipPath id="kA3" clipPathUnits="userSpaceOnUse"><rect x="-55" y="-226.8" width="110" height="8.6"/></clipPath>
+        <clipPath id="kA4" clipPathUnits="userSpaceOnUse"><rect x="-55" y="-231.8" width="110" height="8.6"/></clipPath>
+        <clipPath id="kA5" clipPathUnits="userSpaceOnUse"><rect x="-55" y="-236.8" width="110" height="8.6"/></clipPath>
+        <clipPath id="kA6" clipPathUnits="userSpaceOnUse"><rect x="-55" y="-241.8" width="110" height="8.6"/></clipPath>
+        <clipPath id="kA7" clipPathUnits="userSpaceOnUse"><rect x="-55" y="-246.8" width="110" height="8.6"/></clipPath>
+        <clipPath id="kA8" clipPathUnits="userSpaceOnUse"><rect x="-55" y="-251.8" width="110" height="8.6"/></clipPath>
+        <clipPath id="kA9" clipPathUnits="userSpaceOnUse"><rect x="-55" y="-256.8" width="110" height="8.6"/></clipPath>
+        <clipPath id="kFore" clipPathUnits="userSpaceOnUse"><rect x="-55" y="-207" width="110" height="67"/></clipPath>
+        <clipPath id="kHand" clipPathUnits="userSpaceOnUse"><rect x="-60" y="-146" width="120" height="160"/></clipPath>
         <clipPath id="cArm" clipPathUnits="userSpaceOnUse"><path id="lipClip" d="M-40 -600 H500 V160 H333 C 312 190 272 203 230 203 C 188 203 148 190 127 160 H-40 Z"/></clipPath>
       </defs>
       <ellipse cx="230" cy="386" rx="168" ry="12" fill="#00244d" opacity=".45"/>
       <image href="img/sack.webp" x="80" y="74" width="300" height="316.3"/>
       <g clip-path="url(#cArm)">
-        <g id="arm" transform="translate(230 100)">
-          <image class="af" href="img/arm-0.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
-          <image class="af" href="img/arm-1.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
-          <image class="af" href="img/arm-2.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
-          <image class="af" href="img/arm-3.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
-          <image class="af" href="img/arm-4.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
-          <image class="af" href="img/arm-5.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
-          <image class="af" href="img/arm-6.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="1"/>
-          <image class="af" href="img/arm-7.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
-          <image class="af" href="img/arm-8.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
-          <image class="af" href="img/arm-9.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
-          <image class="af" href="img/arm-10.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
-          <image class="af" href="img/arm-11.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
-          <image class="af" href="img/arm-12.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
-          <image class="af" href="img/arm-13.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
-          <image class="af" href="img/arm-14.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
-          <image class="af" href="img/arm-15.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
-          <image class="af" href="img/arm-16.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
-          <image class="af" href="img/arm-17.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
+        <g id="arm">
+          <g id="aUp">
+            <image href="img/arm-6.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" clip-path="url(#kUp)"/>
+            <image href="img/arm-6.webp" x="-46.69" y="-515.35" width="93.38" height="412.67" clip-path="url(#kX0)"/>
+            <image href="img/arm-6.webp" x="-46.69" y="-620.35" width="93.38" height="412.67" clip-path="url(#kX1)"/>
+            <image href="img/arm-6.webp" x="-46.69" y="-725.35" width="93.38" height="412.67" clip-path="url(#kX2)"/>
+          </g>
+          <g class="aArc" data-k="9"><image href="img/arm-6.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" clip-path="url(#kA9)"/></g>
+          <g class="aArc" data-k="8"><image href="img/arm-6.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" clip-path="url(#kA8)"/></g>
+          <g class="aArc" data-k="7"><image href="img/arm-6.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" clip-path="url(#kA7)"/></g>
+          <g class="aArc" data-k="6"><image href="img/arm-6.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" clip-path="url(#kA6)"/></g>
+          <g class="aArc" data-k="5"><image href="img/arm-6.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" clip-path="url(#kA5)"/></g>
+          <g class="aArc" data-k="4"><image href="img/arm-6.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" clip-path="url(#kA4)"/></g>
+          <g class="aArc" data-k="3"><image href="img/arm-6.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" clip-path="url(#kA3)"/></g>
+          <g class="aArc" data-k="2"><image href="img/arm-6.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" clip-path="url(#kA2)"/></g>
+          <g class="aArc" data-k="1"><image href="img/arm-6.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" clip-path="url(#kA1)"/></g>
+          <g class="aArc" data-k="0"><image href="img/arm-6.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" clip-path="url(#kA0)"/></g>
+          <g id="aFore"><image href="img/arm-6.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" clip-path="url(#kFore)"/></g>
+          <g id="aHand"><g clip-path="url(#kHand)">
+            <image class="af" href="img/arm-0.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
+            <image class="af" href="img/arm-1.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
+            <image class="af" href="img/arm-2.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
+            <image class="af" href="img/arm-3.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
+            <image class="af" href="img/arm-4.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
+            <image class="af" href="img/arm-5.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
+            <image class="af" href="img/arm-6.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="1"/>
+            <image class="af" href="img/arm-7.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
+            <image class="af" href="img/arm-8.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
+            <image class="af" href="img/arm-9.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
+            <image class="af" href="img/arm-10.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
+            <image class="af" href="img/arm-11.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
+            <image class="af" href="img/arm-12.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
+            <image class="af" href="img/arm-13.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
+            <image class="af" href="img/arm-14.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
+            <image class="af" href="img/arm-15.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
+            <image class="af" href="img/arm-16.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
+            <image class="af" href="img/arm-17.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
+          </g></g>
         </g>
       </g>
       <g id="card" opacity="0">
@@ -417,14 +452,35 @@ const omegaAt = t => t >= T_SPIN ? 0 : 5 * Math.min(1, t / 0.4, (T_SPIN - t) / 0
 
 /* ---------- Sack ---------- */
 const arm = $('arm'), card = $('card'), cardName = $('cardName');
-function setArm(x, y, r) { armY = y; arm.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${r.toFixed(2)} 0 -300)`); }
+// Arm als Kette: Hand (Handgelenk im Pelz), Unterarm, Ellbogen-Bogen, Oberarm. Winkel in Grad, + = oben nach rechts.
+// f = Unterarm, u = Oberarm, w = Handgelenk. Die Fingerspitzen liegen bei (x, y).
+const AR = {sw: 125, se: 205, la: 50};
+const aUp = $('aUp'), aFore = $('aFore'), aHand = $('aHand'), aArc = [...arm.querySelectorAll('.aArc')].map(el => ({el, k: +el.dataset.k}));
+let armPose = {f: 4, u: 14, w: 0};
+function setArm(x, y, f = 4, u = 14, w = 0) {
+  armY = y; armPose = {f, u, w};
+  const D = Math.PI / 180, dir = a => [Math.sin(a * D), -Math.cos(a * D)];
+  const T = (el, qx, qy, a, s) => el.setAttribute('transform', `translate(${qx.toFixed(2)} ${qy.toFixed(2)}) rotate(${a.toFixed(2)}) translate(0 ${s})`);
+  const [hx, hy] = dir(f + w), wx = x + AR.sw * hx, wy = y + AR.sw * hy;
+  const [fx, fy] = dir(f), ex = wx + (AR.se - AR.sw) * fx, ey = wy + (AR.se - AR.sw) * fy, kap = (u - f) * D / AR.la;
+  const at = s => {
+    const ds = s - AR.se, a = f + (u - f) * ds / AR.la;
+    if (Math.abs(kap) < 1e-6) return [ex + ds * fx, ey + ds * fy, a];
+    return [ex + (Math.cos(f * D) - Math.cos(a * D)) / kap, ey + (Math.sin(f * D) - Math.sin(a * D)) / kap, a];
+  };
+  T(aHand, x, y, f + w, 0);
+  T(aFore, wx, wy, f, AR.sw);
+  for (const {el, k} of aArc) { const m = AR.se + (k + 0.5) * AR.la / aArc.length, [qx, qy, a] = at(m); T(el, qx, qy, a, m); }
+  const [ux, uy] = at(AR.se + AR.la);
+  T(aUp, ux, uy, u, AR.se + AR.la);
+}
 // Bildfolge des Arms (18 Posen), 4 = Zettel greifen, 5 = Zettel halten, 6 = locker, 16 = fast gegriffen, 17 = schliessend
 const armFrames = [...arm.querySelectorAll('.af')], FRAME_FADE = 0.12;
 const POSE = {L: [1, 7, 14], R: [2, 8, 15], U: [3, 9, 11, 17], D: [0, 6, 10, 12, 13]};
 let frameCur = 6, framePrev = -1, frameAt = 0;
 function showFrame(f, instant) {
   const now = performance.now() / 1000;
-  if (f !== frameCur) { framePrev = frameCur; frameCur = f; frameAt = now; arm.appendChild(armFrames[f]); }
+  if (f !== frameCur) { framePrev = frameCur; frameCur = f; frameAt = now; armFrames[f].parentNode.appendChild(armFrames[f]); }
   if (instant) framePrev = -1;
   const u = framePrev < 0 ? 1 : Math.min(1, (now - frameAt) / FRAME_FADE);
   armFrames.forEach((el, i) => el.setAttribute('opacity', i === frameCur ? u.toFixed(2) : (i === framePrev && u < 1 ? 1 : 0)));
@@ -435,20 +491,20 @@ function showFrame(f, instant) {
 function armPlan(y0) {
   const T = T_SPIN, R = a => (Math.random() * 2 - 1) * a, side = Math.random() < .5 ? -1 : 1;
   const K = [
-    {t: 0, x: 0, y: y0, r: 0, stop: 1},
-    {t: 0.26 * T, x: -side * 3, y: ARM_REST + 14, r: side * 0.8},
-    {t: 0.42 * T, x: side * 3, y: ARM_IN - 10, r: -side * 0.8}
+    {t: 0, x: 0, y: y0, ...armPose, stop: 1},
+    {t: 0.26 * T, x: -side * 3, y: ARM_REST + 14, f: 10, u: 30, w: -5},
+    {t: 0.42 * T, x: side * 3, y: ARM_IN - 10, f: 5 + side * 2, u: 20, w: 2}
   ];
   let sd = side;
-  for (const f of [0.535, 0.655, 0.765]) {
-    const x = sd * (8 + Math.random() * 5);
-    K.push({t: (f + R(0.012)) * T, x, y: ARM_IN - 6 - Math.random() * 20, r: -x * 0.3 + R(0.6)});
+  for (const fr of [0.535, 0.655, 0.765]) {
+    const x = sd * (8 + Math.random() * 5), y = ARM_IN - 6 - Math.random() * 20;
+    K.push({t: (fr + R(0.012)) * T, x, y, f: 5 - x * 0.55 + R(2), u: 20 - x * 0.15 + (ARM_IN - y) * 0.5 + R(3), w: R(5)});
     sd = -sd;
   }
-  K.push({t: 0.86 * T, x: R(2), y: ARM_IN + 4, r: 0});
-  K.push({t: T, x: 0, y: ARM_IN + 2, r: 0, stop: 1});
-  K.push({t: A_PULL, x: -2, y: ARM_TOP, r: 0.8});
-  K.push({t: END, x: 0, y: ARM_OUT, r: 0, stop: 1});
+  K.push({t: 0.86 * T, x: R(2), y: ARM_IN + 4, f: 4, u: 16, w: 0});
+  K.push({t: T, x: 0, y: ARM_IN + 2, f: 4, u: 16, w: 0, stop: 1});
+  K.push({t: A_PULL, x: -2, y: ARM_TOP, f: 10, u: 34, w: -4});
+  K.push({t: END, x: 0, y: ARM_OUT, f: 8, u: 28, w: 0, stop: 1});
   // Handhaltung: locker, über dem Sack öffnen, im Sack selten wechseln, greifen, halten, loslassen
   const F = [{t: 0, f: 6}, {t: 0.3 * T, f: 0}];
   let prev = 0;
@@ -471,7 +527,7 @@ function armAt(K, t) {
   const a = K[k], b = K[k + 1], h = b.t - a.t, s = (t - a.t) / h, s2 = s * s, s3 = s2 * s;
   const tan = (i, c) => (i === 0 || i === n || K[i].stop) ? 0 : (K[i + 1][c] - K[i - 1][c]) / (K[i + 1].t - K[i - 1].t);
   const v = c => (2 * s3 - 3 * s2 + 1) * a[c] + (s3 - 2 * s2 + s) * h * tan(k, c) + (-2 * s3 + 3 * s2) * b[c] + (s3 - s2) * h * tan(k + 1, c);
-  return {x: v('x'), y: v('y'), r: v('r')};
+  return {x: v('x'), y: v('y'), f: v('f'), u: v('u'), w: v('w')};
 }
 function setCardText(name) {
   cardName.textContent = name;
@@ -490,11 +546,11 @@ function idleScene() {
     heldEl = makeBall(last.ball, HOLD.r);
     heldEl.setAttribute('transform', `translate(${HOLD.x} ${HOLD.y})`);
     outLayer.append(heldEl);
-    setArm(ARM_X, ARM_OUT, 0);
+    setArm(ARM_X, ARM_OUT);
     setCardText(nameOf(last.pid)); cardPid = last.pid;
     placeCard(CARD.x, CARD.y, CARD.s, -2, 1);
   } else {
-    setArm(ARM_X, ARM_REST, 0);
+    setArm(ARM_X, ARM_REST);
     cardPid = null;
     placeCard(CARD.x, CARD.y, CARD.s, -2, 0);
   }
@@ -525,8 +581,8 @@ function animate(t) {
   // Arm
   const {K, F} = anim.plan, q = armAt(K, t);
   let j = 0; while (j < F.length - 1 && F[j + 1].t <= t) j++;
-  const x = ARM_X + q.x, y = q.y, r = q.r, f = F[j].f;
-  setArm(x, y, r);
+  const f = F[j].f;
+  setArm(ARM_X + q.x, q.y, q.f, q.u, q.w);
   showFrame(f);
   // Zettel
   if (t < A_PULL) {
@@ -569,7 +625,7 @@ function reveal() {
   const o = anim.out;
   if (o) { if (!o.chute) { outLayer.append(o.el); sizeBall(o.el, HOLD.r); } o.el.setAttribute('transform', `translate(${HOLD.x} ${HOLD.y})`); heldEl = o.el; }
   if (anim.held) anim.held.remove();
-  setArm(ARM_X, ARM_OUT, 0);
+  setArm(ARM_X, ARM_OUT);
   showFrame(6, true);
   setCardText(nameOf(anim.draw.pid)); cardPid = anim.draw.pid;
   placeCard(CARD.x, CARD.y, CARD.s, -2, 1);
