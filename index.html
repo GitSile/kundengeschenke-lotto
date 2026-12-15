@@ -166,12 +166,24 @@ input[type=number]{width:84px;height:44px;text-align:center}
       <image href="img/sack.webp" x="80" y="74" width="300" height="316.3"/>
       <g clip-path="url(#cArm)">
         <g id="arm" transform="translate(230 100)">
-          <image class="af" href="img/arm-0.webp" x="-44.37" y="-410.35" width="88.74" height="411.51" opacity="1"/>
-          <image class="af" href="img/arm-1.webp" x="-44.37" y="-410.35" width="88.74" height="411.51" opacity="0"/>
-          <image class="af" href="img/arm-2.webp" x="-44.37" y="-410.35" width="88.74" height="411.51" opacity="0"/>
-          <image class="af" href="img/arm-3.webp" x="-44.37" y="-410.35" width="88.74" height="411.51" opacity="0"/>
-          <image class="af" href="img/arm-4.webp" x="-44.37" y="-410.35" width="88.74" height="411.51" opacity="0"/>
-          <image class="af" href="img/arm-5.webp" x="-44.37" y="-410.35" width="88.74" height="411.51" opacity="0"/>
+          <image class="af" href="img/arm-0.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
+          <image class="af" href="img/arm-1.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
+          <image class="af" href="img/arm-2.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
+          <image class="af" href="img/arm-3.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
+          <image class="af" href="img/arm-4.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
+          <image class="af" href="img/arm-5.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
+          <image class="af" href="img/arm-6.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="1"/>
+          <image class="af" href="img/arm-7.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
+          <image class="af" href="img/arm-8.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
+          <image class="af" href="img/arm-9.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
+          <image class="af" href="img/arm-10.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
+          <image class="af" href="img/arm-11.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
+          <image class="af" href="img/arm-12.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
+          <image class="af" href="img/arm-13.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
+          <image class="af" href="img/arm-14.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
+          <image class="af" href="img/arm-15.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
+          <image class="af" href="img/arm-16.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
+          <image class="af" href="img/arm-17.webp" x="-46.69" y="-410.35" width="93.38" height="412.67" opacity="0"/>
         </g>
       </g>
       <g id="card" opacity="0">
@@ -243,7 +255,7 @@ const KEY = 'geschenk-lotto-v1';
 const NS = 'http://www.w3.org/2000/svg';
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const T_SPIN = RM ? 0.8 : 3.5, T_EXIT = RM ? 0.8 : 2;
-const A_DIVE = 0.2 * T_SPIN, A_GRAB = 0.87 * T_SPIN, A_PULL = T_SPIN + 0.6 * T_EXIT, END = T_SPIN + T_EXIT;
+const A_NEAR = 0.3 * T_SPIN, A_DIVE = 0.44 * T_SPIN, A_GRAB = 0.8 * T_SPIN, A_PULL = T_SPIN + 0.6 * T_EXIT, END = T_SPIN + T_EXIT;
 const B_GATE = T_SPIN + 0.15 * T_EXIT, B_RAIL = T_SPIN + 0.85 * T_EXIT;
 const C = {x: 185, y: 170, R: 125, RI: 119};
 const GATE = {x: 281, y: 250}, HOLD = {x: 418, y: 330, r: 34};
@@ -400,9 +412,10 @@ const omegaAt = t => t >= T_SPIN ? 0 : 5 * Math.min(1, t / 0.4, (T_SPIN - t) / 0
 /* ---------- Sack ---------- */
 const arm = $('arm'), card = $('card'), cardName = $('cardName');
 function setArm(x, y, r) { armY = y; arm.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${r.toFixed(2)} 0 -300)`); }
-// Bildfolge des Arms: 0 offen, 1 links greifend, 2 rechts grabend, 3 halb zu, 4 Zettel greifen, 5 Zettel halten
-const armFrames = [...arm.querySelectorAll('.af')], FRAME_FADE = 0.08;
-let frameCur = 0, framePrev = -1, frameAt = 0;
+// Bildfolge des Arms (18 Posen), 4 = Zettel greifen, 5 = Zettel halten, 6 = locker, 16 = fast gegriffen, 17 = schliessend
+const armFrames = [...arm.querySelectorAll('.af')], FRAME_FADE = 0.04;
+const POSE = {L: [1, 7, 14], R: [2, 8, 15], U: [3, 9, 11, 17], D: [0, 6, 10, 12, 13]};
+let frameCur = 6, framePrev = -1, frameAt = 0;
 function showFrame(f, instant) {
   const now = performance.now() / 1000;
   if (f !== frameCur) { framePrev = frameCur; frameCur = f; frameAt = now; arm.appendChild(armFrames[f]); }
@@ -411,21 +424,27 @@ function showFrame(f, instant) {
   armFrames.forEach((el, i) => el.setAttribute('opacity', i === frameCur ? u.toFixed(2) : (i === framePrev && u < 1 ? 1 : 0)));
   if (u >= 1) framePrev = -1;
 }
-// Suchbewegung im Sack: zufällige Griffe nach links, rechts, tiefer und höher, jeder mit passender Handhaltung
+// Kurzes, schnelles Wühlen: kleine Griffe in alle Richtungen, dazu alle 70–110 ms eine neue Handhaltung
 function rummagePlan(t0, t1) {
-  const P = [{t: t0, x: 0, y: ARM_IN, r: 0, f: 0}];
+  const P = [{t: t0, x: 0, y: ARM_IN, r: 0}], F = [];
   let t = t0;
-  while (t1 - t > 0.2) {
-    const last = P[P.length - 1];
-    t = Math.min(t1, t + 0.28 + Math.random() * 0.16);
-    if (t1 - t < 0.2) t = t1;
-    const x = (Math.random() * 2 - 1) * 24, y = ARM_IN - 4 - Math.random() * 50, r = -x * 0.16 + (Math.random() * 2 - 1) * 2;
-    const dx = x - last.x;
-    let f = Math.abs(dx) > 10 ? (dx < 0 ? 1 : 2) : (y < last.y ? 3 : 0);
-    if (f === last.f) f = (f + 1 + Math.floor(Math.random() * 3)) % 4;
-    P.push({t, x, y, r, f});
+  while (t1 - t > 0.1) {
+    t = Math.min(t1, t + 0.13 + Math.random() * 0.09);
+    if (t1 - t < 0.1) t = t1;
+    const x = (Math.random() * 2 - 1) * 16, y = ARM_IN - 2 - Math.random() * 40;
+    P.push({t, x, y, r: -x * 0.2 + (Math.random() * 2 - 1) * 1.5});
   }
-  return P;
+  let ft = t0, prev = 6, k = 0;
+  while (ft < t1) {
+    while (k < P.length - 2 && P[k + 1].t <= ft) k++;
+    const dx = P[k + 1].x - P[k].x, dy = P[k + 1].y - P[k].y;
+    const set = Math.abs(dx) > Math.abs(dy) * 0.8 ? (dx < 0 ? POSE.L : POSE.R) : (dy < 0 ? POSE.U : POSE.D);
+    let f = set[Math.floor(Math.random() * set.length)];
+    if (f === prev) f = set[(set.indexOf(f) + 1) % set.length];
+    F.push({t: ft, f}); prev = f;
+    ft += 0.07 + Math.random() * 0.04;
+  }
+  return {P, F};
 }
 function setCardText(name) {
   cardName.textContent = name;
@@ -452,7 +471,7 @@ function idleScene() {
     cardPid = null;
     placeCard(CARD.x, CARD.y, CARD.s, -2, 0);
   }
-  showFrame(0, true);
+  showFrame(6, true);
 }
 
 /* ---------- Ziehung ---------- */
@@ -477,19 +496,23 @@ function animate(t) {
     else { anim.held.remove(); anim.held = null; }
   }
   // Arm
-  let x = ARM_X, y, r = 0, f = 0;
-  const P = anim.plan;
-  if (t < A_DIVE) y = lerp(anim.yStart, ARM_IN, eio(t / A_DIVE));
+  let x = ARM_X, y, r = 0, f = 6;
+  const {P, F} = anim.plan;
+  if (t < A_NEAR) y = lerp(anim.yStart, ARM_REST, eio(t / A_NEAR)) + 3 * Math.sin(t * 6);
+  else if (t < A_DIVE) { y = lerp(ARM_REST, ARM_IN, eio((t - A_NEAR) / (A_DIVE - A_NEAR))); f = 0; }
   else if (t < A_GRAB) {
     let k = 0; while (k < P.length - 2 && P[k + 1].t <= t) k++;
     const a = P[k], b = P[k + 1], u = eio(clamp((t - a.t) / (b.t - a.t)));
-    x = ARM_X + lerp(a.x, b.x, u); y = lerp(a.y, b.y, u); r = lerp(a.r, b.r, u); f = b.f;
+    x = ARM_X + lerp(a.x, b.x, u); y = lerp(a.y, b.y, u); r = lerp(a.r, b.r, u);
+    let j = 0; while (j < F.length - 1 && F[j + 1].t <= t) j++;
+    f = F[j].f;
   } else if (t < T_SPIN) {
     // tief greifen und den Zettel fassen
     const e = P[P.length - 1], u = eio((t - A_GRAB) / (T_SPIN - A_GRAB));
-    x = ARM_X + lerp(e.x, 0, u); y = lerp(e.y, ARM_IN + 4, u) - 6 * Math.sin(Math.PI * u); r = lerp(e.r, 0, u); f = 4;
+    x = ARM_X + lerp(e.x, 0, u); y = lerp(e.y, ARM_IN + 4, u) - 6 * Math.sin(Math.PI * u); r = lerp(e.r, 0, u);
+    f = u < 0.45 ? 16 : 4;
   } else if (t < A_PULL) { y = lerp(ARM_IN + 4, ARM_TOP, eio((t - T_SPIN) / (A_PULL - T_SPIN))); f = 5; }
-  else { y = lerp(ARM_TOP, ARM_OUT, eio((t - A_PULL) / (END - A_PULL))); f = 3; }
+  else { y = lerp(ARM_TOP, ARM_OUT, eio((t - A_PULL) / (END - A_PULL))); f = 17; }
   setArm(x, y, r);
   showFrame(f);
   // Zettel
@@ -532,7 +555,7 @@ function reveal() {
   if (o) { o.el.setAttribute('transform', `translate(${HOLD.x} ${HOLD.y}) scale(${(HOLD.r / o.r).toFixed(3)})`); heldEl = o.el; }
   if (anim.held) anim.held.remove();
   setArm(ARM_X, ARM_OUT, 0);
-  showFrame(0, true);
+  showFrame(6, true);
   setCardText(nameOf(anim.draw.pid)); cardPid = anim.draw.pid;
   placeCard(CARD.x, CARD.y, CARD.s, -2, 1);
   anim = null;
