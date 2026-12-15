@@ -120,7 +120,7 @@ input[type=number]{width:84px;height:44px;text-align:center}
 
 <section class="stage">
   <figure>
-    <svg id="drum" viewBox="0 0 460 400" role="img" aria-label="Lottotrommel mit nummerierten Kugeln, Schiene und Halter">
+    <svg id="drum" viewBox="0 0 510 400" role="img" aria-label="Lottotrommel mit nummerierten Kugeln, Schiene, Becher und Mini-Kompressor">
       <defs>
         <radialGradient id="gBallW" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#f1f6f9"/><stop offset="1" stop-color="#afcad8"/></radialGradient>
         <radialGradient id="gBallG" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fbf8e2"/><stop offset=".55" stop-color="#e9e3ae"/><stop offset="1" stop-color="#b5ae72"/></radialGradient>
@@ -148,6 +148,27 @@ input[type=number]{width:84px;height:44px;text-align:center}
       <path id="railB" d="M384.93 315.33 C 392 315.6 401 308 410.95 307.5" fill="none" stroke="none"/>
       <g id="out" clip-path="url(#cChute)"></g>
       <image href="img/trommel-vorne.webp" x="0.24" y="29.27" width="436.3" height="337.2"/>
+      <g id="pump">
+        <g transform="translate(496 324)">
+          <rect x="-6.4" y="-6.4" width="12.8" height="12.8" rx="2.3" fill="#f3f6f8" stroke="#24374f" stroke-width=".9"/>
+          <rect x="-4.5" y="-4.5" width="9" height="9" rx="1.6" fill="#d9e3ea" stroke="#24374f" stroke-width=".45"/>
+          <path d="M-3.3 -2.7 H3.3 L3.9 1 L2.1 3.7 H-2.1 L-3.9 1 Z" fill="#fff" stroke="#24374f" stroke-width=".6"/>
+          <path d="M-2.2 -1.6 H1.6" stroke="#c9d6df" stroke-width=".6" stroke-linecap="round"/>
+          <rect x="-1.15" y="3.5" width="2.3" height="2.4" rx=".5" fill="#3b4450" stroke="#24374f" stroke-width=".4"/>
+        </g>
+        <path d="M496 330 C 496.4 343 501 356.8 494 357 C 489 357.1 487.6 351 486 346" fill="none" stroke="#24374f" stroke-width="2" stroke-linecap="round"/>
+        <path d="M496 330 C 496.4 343 501 356.8 494 357 C 489 357.1 487.6 351 486 346" fill="none" stroke="#454f5c" stroke-width="1.1" stroke-linecap="round"/>
+        <ellipse cx="468.5" cy="358.4" rx="19" ry="2.6" fill="#000" opacity=".28"/>
+        <g id="komp">
+          <image href="img/kompressor.webp" x="450" y="320" width="37.23" height="38"/>
+          <g id="needle" transform="translate(465.5 337.69) rotate(-125)"><path d="M0 .5 V-1.9" stroke="#d2232a" stroke-width=".5" stroke-linecap="round"/><circle r=".5" fill="#24374f"/></g>
+        </g>
+        <path d="M428.6 331.4 C 432.2 334.6 431.6 351.2 438.6 352.2 C 445.6 353.2 445.8 338.4 450.9 336.7" fill="none" stroke="#24374f" stroke-width="3.2" stroke-linecap="round"/>
+        <path id="hoseI" d="M428.6 331.4 C 432.2 334.6 431.6 351.2 438.6 352.2 C 445.6 353.2 445.8 338.4 450.9 336.7" fill="none" stroke="#d2343c" stroke-width="2.1" stroke-linecap="round"/>
+        <path d="M428.6 331.4 C 432.2 334.6 431.6 351.2 438.6 352.2 C 445.6 353.2 445.8 338.4 450.9 336.7" fill="none" stroke="#ff9e9e" stroke-width=".55" stroke-linecap="round" opacity=".75" transform="translate(-.35 -.55)"/>
+        <rect x="-1.4" y="-1.7" width="3.4" height="3.4" rx=".7" fill="url(#gBrass)" stroke="#24374f" stroke-width=".5" transform="translate(428.3 331.1) rotate(40)"/>
+        <rect x="-1.5" y="-1.75" width="2.6" height="3.5" rx=".6" fill="url(#gBrass)" stroke="#24374f" stroke-width=".5" transform="translate(450.4 336.75)"/>
+      </g>
     </svg>
   </figure>
   <figure>
@@ -358,8 +379,26 @@ const ROLL = (() => {
 })();
 // Kugel im Becher: nach dem Ausrollen gross machen, damit die Zahl gut lesbar ist (unten bleibt sie im Becher)
 const heldTransform = w => `translate(${HOLD.x} ${lerp(HOLD.y, HOLD_BIG.y, w).toFixed(2)}) scale(${lerp(1, HOLD_BIG.r / HOLD.r, w).toFixed(3)})`;
+const komp = $('komp'), needle = $('needle'), hoseI = $('hoseI');
+const PUMP = {pause: 0.3, grow: 0.55, run: 1.0, rest: -125, top: 70};
+let pumpRaf = 0;
+// Kompressor: vibriert, Zeiger steigt mit der Kugel, Schlauch pulsiert; danach fällt der Zeiger zurück
+function pump(t0) {
+  cancelAnimationFrame(pumpRaf);
+  const step = () => {
+    const tt = performance.now() / 1000 - t0, on = tt < PUMP.run;
+    const env = RM ? 0 : clamp(tt / 0.1) * clamp((PUMP.run - tt) / 0.15);
+    komp.setAttribute('transform', on ? `translate(${(Math.sin(tt * 170) * 0.38 * env).toFixed(2)} ${(Math.cos(tt * 133) * 0.3 * env).toFixed(2)})` : '');
+    const up = eout((tt - PUMP.pause) / PUMP.grow), down = eio((tt - PUMP.run) / 0.5);
+    needle.setAttribute('transform', `translate(465.5 337.69) rotate(${(PUMP.rest + (PUMP.top - PUMP.rest) * up * (1 - down) + (on ? Math.sin(tt * 90) * 4 * env : 0)).toFixed(1)})`);
+    hoseI.setAttribute('stroke-width', (2.1 + (on ? 0.5 * Math.abs(Math.sin(tt * 28)) * env : 0)).toFixed(2));
+    if (tt < PUMP.run + 0.55) pumpRaf = requestAnimationFrame(step);
+  };
+  step();
+}
 function growHeld(el) {
-  const t0 = performance.now() / 1000 + (RM ? 0 : 0.15), D = RM ? 0.01 : 0.45;
+  const now = performance.now() / 1000, t0 = now + (RM ? 0 : PUMP.pause), D = RM ? 0.01 : PUMP.grow;
+  pump(now);
   const step = () => {
     if (!el.isConnected || heldEl !== el) return;
     const u = clamp((performance.now() / 1000 - t0) / D);
