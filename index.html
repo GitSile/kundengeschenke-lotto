@@ -48,6 +48,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 .hero{text-align:center}
 #kicker{margin:0;min-height:1.45em;color:var(--sb);font-weight:500;font-size:clamp(16px,1.6vw,21px)}
 #heroName{margin:2px 0 0;font-weight:800;font-size:clamp(40px,6.2vw,88px);line-height:1.05;overflow-wrap:anywhere}
+/* ab der ersten Ziehung unsichtbar (bleibt für Screenreader als Überschrift) */
+#heroName.gone{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #heroSub{margin:6px 0 0;min-height:1.45em;color:var(--sbh);font-size:clamp(16px,1.5vw,21px)}
 /* vor dem Start ist die Zeile über dem Titel leer: Titel rückt hoch, Untertitel bekommt mehr Abstand */
 #kicker:empty{min-height:.25em}
@@ -740,15 +742,35 @@ function statusText() {
   if (!pick()) return ['Alle haben schon zwei Geschenke. Füge Namen hinzu, um weiterzuziehen.', true];
   return ['', false];
 }
+// Titel ein-/ausblenden: beim ersten Ziehen in 1,5 s verblassen und zusammenschieben, danach weg
+let titleShown = null, titleAnim = null;
+function setTitle(show) {
+  const el = $('heroName');
+  if (show === titleShown) return;
+  const first = titleShown === null;
+  titleShown = show;
+  if (titleAnim) { titleAnim.cancel(); titleAnim = null; }
+  if (first || RM) { el.classList.toggle('gone', !show); return; }
+  if (!show) {
+    const h = el.offsetHeight;
+    el.style.overflow = 'hidden';
+    titleAnim = el.animate([{opacity: 1, height: h + 'px', marginTop: '2px'}, {opacity: 0, height: '0px', marginTop: '0px'}], {duration: 1500, easing: 'ease-in-out'});
+    titleAnim.onfinish = () => { el.classList.add('gone'); el.style.overflow = ''; titleAnim = null; };
+  } else {
+    el.classList.remove('gone');
+    titleAnim = el.animate([{opacity: 0}, {opacity: 1}], {duration: 500, easing: 'ease-out'});
+  }
+}
 function render(pop) {
   const vd = visDraws(), last = vd[vd.length - 1], tb = totalBalls(), n = S.people.length;
-  let k, nm, sub;
-  if (anim) { k = `Ziehung ${S.draws.length} von ${tb}`; nm = '…'; sub = ''; }
-  else if (!S.started) { k = ''; nm = 'Kundengeschenke-Lotto'; sub = `${S.total} ${S.total === 1 ? 'Kundengeschenk' : 'Kundengeschenke'} für ${n} ${n === 1 ? 'Person' : 'Personen'}`; }
-  else if (last) { k = (!pool().length ? 'Letzte Ziehung · ' : '') + `Ziehung ${vd.length} von ${tb}`; nm = nameOf(last.pid); sub = ""; }
-  else { k = 'Bereit'; nm = 'Kundengeschenke-Lotto'; sub = 'Weiter mit «Nächste Ziehung»'; }
-  $('kicker').textContent = k; $('heroName').textContent = nm; $('heroSub').textContent = sub;
-  if (pop && !RM) $('heroName').animate([{transform: 'scale(.6)', opacity: 0}, {transform: 'scale(1.06)', opacity: 1, offset: .7}, {transform: 'scale(1)'}], {duration: 650, easing: 'ease-out'});
+  let k, sub;
+  if (anim) { k = `Ziehung ${S.draws.length} von ${tb}`; sub = ''; }
+  else if (!S.started) { k = ''; sub = `${S.total} ${S.total === 1 ? 'Kundengeschenk' : 'Kundengeschenke'} für ${n} ${n === 1 ? 'Person' : 'Personen'}`; }
+  else if (last) { k = (!pool().length ? 'Letzte Ziehung · ' : '') + `Ziehung ${vd.length} von ${tb}`; sub = ''; }
+  else { k = 'Bereit'; sub = 'Weiter mit «Nächste Ziehung»'; }
+  $('kicker').textContent = k; $('heroSub').textContent = sub;
+  // Der Name steht auf dem Zettel: Titel nur, solange noch nicht gezogen wird
+  setTitle(!anim && !vd.length);
 
   const [msg, warn] = statusText();
   statusEl.textContent = msg; statusEl.hidden = !msg; statusEl.classList.toggle('warn', warn);
