@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kundengeschenke-Lotto</title>
+<meta name="description" content="Verlosung der Kundengeschenke im Team: Lottotrommel mit nummerierten Kugeln und eine Hand, die Namen aus dem Sack zieht.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--pb:#004899;--pbd:#00306a;--sb:#afcad8;--sbh:#d3e5ee;--sbg:#e4eff5;--txt:#111;--soft:#4a4a4a;--gelb:#e9e3ae;--gelbd:#d6cf89;--rose:#c76570;--roseh:#edcecd}
+*{box-sizing:border-box;min-width:0}
+html{height:100%}
+body{margin:0;min-height:100%;color:var(--txt);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip;background:var(--sbg)}
+.top{background:var(--pb) radial-gradient(70% 55% at 50% 42%,rgba(255,255,255,.13),transparent 72%);color:#fff}
+.low{padding:28px 0 48px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,3vw)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+.brand{gap:14px}
+.brand img{display:block;height:34px;width:auto}
+.brand .sep{width:1.5px;height:28px;background:rgba(255,255,255,.4)}
+.tools,.minor{display:flex;gap:8px;flex-wrap:wrap}
+.minor{justify-content:center}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--gelb);outline-offset:2px}
+.low :focus-visible{outline-color:var(--pb)!important}
+.ghost{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.5);background:transparent;font-size:15px;font-weight:500}
+.ghost:hover:not(:disabled){background:rgba(255,255,255,.12)}
+.minor{gap:6px;margin-top:14px}
+.minor .ghost{min-height:28px;padding:0 11px;font-size:12px;border-width:1px;border-color:rgba(255,255,255,.4)}
+.ghost[data-armed]{background:var(--rose);border-color:var(--rose);color:#fff}
+.hero{text-align:center}
+#kicker{margin:0;min-height:1.45em;color:var(--sb);font-weight:500;font-size:clamp(16px,1.6vw,21px)}
+#heroName{margin:2px 0 0;font-weight:800;font-size:clamp(40px,6.2vw,88px);line-height:1.05;overflow-wrap:anywhere}
+#heroSub{margin:6px 0 0;min-height:1.45em;color:var(--sbh);font-size:clamp(16px,1.5vw,21px)}
+.stage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,2vw,32px);margin-top:6px}
+figure{margin:0;display:flex;flex-direction:column;align-items:center}
+figure svg{width:100%;height:auto;max-height:max(240px,calc(100vh - 322px));display:block}
+figcaption{color:var(--sbh);font-size:14px;text-align:center}
+svg text{font-family:Montserrat,system-ui,sans-serif}
+.ball text{font-weight:800}
+.controls{display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 0 30px}
+.main{min-height:64px;min-width:min(100%,320px);padding:0 36px;border:0;border-radius:999px;background:var(--gelb);color:var(--pb);font-weight:800;font-size:22px;box-shadow:0 6px 0 #b5ae72,0 14px 30px rgba(0,25,70,.35)}
+.main:active:not(:disabled){transform:translateY(3px);box-shadow:0 3px 0 #b5ae72,0 8px 20px rgba(0,25,70,.35)}
+.hint{display:flex;gap:12px;align-items:flex-start;width:min(100%,760px);margin-top:6px;padding:10px 16px;border:1px solid rgba(255,255,255,.32);border-radius:12px;background:rgba(255,255,255,.07);color:var(--sbh);font-size:13px;line-height:1.45}
+.hint svg{flex:none;width:18px;height:18px;margin-top:0;color:var(--sb)}
+.hint ul{margin:0;padding-left:18px}
+.hint li+li{margin-top:2px}
+#status{margin:0 0 6px;color:#fff;font-weight:700}
+#status.warn{color:var(--gelb)}
+.lower{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.panel{background:#fff;border-radius:18px;padding:18px}
+h2{margin:0 0 12px;font-size:20px;font-weight:700;color:var(--pb)}
+h2 span{color:var(--soft);font-weight:400;font-size:16px;margin-left:6px}
+.empty{margin:0;color:var(--soft)}
+#tray{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+#tray li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--sbg)}
+#tray li.new{outline:2px solid var(--pb)}
+#tray li.wait{border:1.5px dashed var(--gelbd);background:none}
+#tray .who{font-weight:500;overflow-wrap:anywhere;flex:1}
+#tray .wait .who{font-weight:400;color:var(--soft);font-size:14px}
+.b{flex:none;display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#f1f6f9 55%,#afcad8);color:var(--pb);font-weight:800;font-size:16px;box-shadow:0 1px 3px rgba(0,40,90,.35)}
+.b.late{background:radial-gradient(circle at 35% 30%,#fbf8e2,#e9e3ae 55%,#b5ae72);color:#4d4718}
+.b.sm{width:30px;height:30px;font-size:13px}
+.x{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--sb);background:#fff;color:var(--pb);font-size:18px}
+.setup{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 14px;padding:0 0 14px;border-bottom:1px solid var(--sbh)}
+.setup label{font-weight:500}
+.stepper{display:flex;gap:6px;align-items:center}
+.giftPanel{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
+#giftSetup{flex-wrap:wrap;gap:8px}
+#giftSetup label{font-size:18px;font-weight:700;color:var(--pb);margin-right:8px}
+#giftSetup input{font-weight:800;font-size:20px;color:var(--pb)}
+#giftSetup.locked label{color:var(--soft)}
+#giftSetup :disabled{background:#eef2f5;border-color:#dae3ea;color:#8a96a3;cursor:not-allowed}
+.stepper button,.del{width:44px;height:44px;border-radius:10px;border:1px solid var(--sb);background:#fff;color:var(--pb);font-size:20px}
+.del:hover,.stepper button:hover{background:var(--sbg)}
+input[type=number],.nm,#newName,textarea{font:inherit;font-size:16px;color:var(--txt);background:#fff;border:1px solid var(--sb);border-radius:10px}
+input[type=number]{width:84px;height:44px;text-align:center}
+#giftInfo{margin:0;color:var(--soft);font-size:14px;flex:1 1 240px}
+#people{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px 16px}
+#people li{display:flex;align-items:center;gap:8px}
+.nm,#newName{flex:1;height:44px;padding:0 12px}
+.chips{display:flex;gap:4px}
+.confirm{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 10px;border-radius:10px;background:var(--roseh)}
+.confirm span{flex:1 1 180px}
+.confirm button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--rose);background:#fff}
+.confirm .yes{background:var(--rose);border-color:var(--rose);color:#fff}
+#addForm{display:flex;gap:8px;margin-bottom:10px;max-width:560px}
+#addForm button{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--pb);color:#fff;font-weight:700}
+.low .ghost{border-color:var(--pb);color:var(--pb)}
+.low .ghost:hover{background:var(--sbg)}
+#teamNote{margin:8px 0 0;color:var(--soft);min-height:1.5em}
+.link{background:none;border:0;padding:6px 0;color:var(--pb);text-decoration:underline;font-size:15px}
+#confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+#confetti i{position:absolute;top:0;border-radius:2px;transform:translateY(-40px)}
+[hidden]{display:none!important}
+@media(max-width:860px){.lower{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.stage{grid-template-columns:minmax(0,1fr)}figure svg{max-height:none}}
+@media(max-height:780px){header{padding:8px 0}.brand img{height:28px}#heroName{font-size:clamp(36px,min(6.2vw,10.5vh),88px)}#kicker,#heroSub{font-size:clamp(14px,2.5vh,19px)}#heroSub{margin-top:2px}.main{min-height:54px;font-size:20px}.controls{padding-top:10px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+<header>
+  <div class="brand"><img src="img/ssbl-logo.svg" alt="SSBL" width="111" height="34"></div>
+  <div class="tools">
+    <button id="fsBtn" class="ghost" type="button">Vollbild</button>
+    <button id="resetBtn" class="ghost" type="button" hidden>Neu starten</button>
+  </div>
+</header>
+
+<section class="hero" aria-live="polite">
+  <p id="kicker"></p>
+  <h1 id="heroName">Kundengeschenke-Lotto</h1>
+  <p id="heroSub">Kundengeschenke für das Team</p>
+</section>
+
+<section class="stage">
+  <figure>
+    <svg id="drum" viewBox="0 0 460 400" role="img" aria-label="Lottotrommel mit nummerierten Kugeln, Schiene und Halter">
+      <defs>
+        <radialGradient id="gBallW" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#f1f6f9"/><stop offset="1" stop-color="#afcad8"/></radialGradient>
+        <radialGradient id="gBallG" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fbf8e2"/><stop offset=".55" stop-color="#e9e3ae"/><stop offset="1" stop-color="#b5ae72"/></radialGradient>
+        <linearGradient id="gBrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#d3e5ee"/><stop offset="1" stop-color="#86a9bd"/></linearGradient>
+        <linearGradient id="gBrassH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#86a9bd"/><stop offset=".45" stop-color="#ffffff"/><stop offset="1" stop-color="#9dbccd"/></linearGradient>
+        <radialGradient id="gGlass" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".03"/><stop offset=".8" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".22"/></radialGradient>
+      </defs>
+      <ellipse cx="215" cy="384" rx="200" ry="13" fill="#000" opacity=".28"/>
+      <rect x="46" y="166" width="12" height="196" rx="6" fill="url(#gBrassH)"/>
+      <rect x="312" y="166" width="12" height="196" rx="6" fill="url(#gBrassH)"/>
+      <rect x="28" y="356" width="314" height="22" rx="11" fill="url(#gBrass)"/>
+      <circle cx="185" cy="170" r="125" fill="url(#gGlass)"/>
+      <g id="balls"></g>
+      <g fill="none" stroke="#d3e5ee" stroke-width="2.2" opacity=".8">
+        <ellipse id="m0" cx="185" cy="170" rx="125" ry="125"/>
+        <ellipse id="m1" cx="185" cy="170" rx="125" ry="62"/>
+        <ellipse id="m2" cx="185" cy="170" rx="125" ry="62"/>
+        <ellipse cx="185" cy="170" rx="16" ry="125" opacity=".6"/>
+      </g>
+      <circle cx="185" cy="170" r="125" fill="none" stroke="url(#gBrass)" stroke-width="7"/>
+      <path d="M100 86 A118 118 0 0 1 196 50" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="5" stroke-linecap="round"/>
+      <rect x="50" y="165" width="14" height="10" rx="3" fill="url(#gBrass)"/>
+      <rect x="306" y="165" width="14" height="10" rx="3" fill="url(#gBrass)"/>
+      <circle cx="52" cy="170" r="11" fill="url(#gBrass)"/>
+      <circle cx="318" cy="170" r="11" fill="url(#gBrass)"/>
+      <g id="crank"><rect x="318" y="166" width="32" height="8" rx="4" fill="url(#gBrass)"/><circle cx="350" cy="170" r="8" fill="#004899" stroke="#e4eff5" stroke-width="3"/></g>
+      <path id="railOuter" d="M281 250 C 298 286 318 322 356 340 S 398 352 410 350" fill="none" stroke="url(#gBrassH)" stroke-width="50" stroke-linecap="round"/>
+      <path id="rail" d="M281 250 C 298 286 318 322 356 340 S 398 352 410 350" fill="none" stroke="#00306a" stroke-opacity=".9" stroke-width="42" stroke-linecap="round"/>
+      <circle id="gate" cx="281" cy="250" r="25" fill="none" stroke="url(#gBrass)" stroke-width="5"/>
+      <rect x="413" y="368" width="10" height="14" fill="url(#gBrassH)"/>
+      <ellipse cx="418" cy="384" rx="20" ry="5" fill="url(#gBrass)"/>
+      <ellipse cx="418" cy="356" rx="29" ry="7" fill="#00306a"/>
+      <g id="out"></g>
+      <path d="M389 356 Q 418 392 447 356 Q 418 366 389 356 Z" fill="url(#gBrass)"/>
+    </svg>
+  </figure>
+  <figure>
+    <svg id="sack" viewBox="0 0 460 400" role="img" aria-label="Sack mit Namenszetteln und Hand, die einen Namen zieht">
+      <defs>
+        <clipPath id="cArm" clipPathUnits="userSpaceOnUse"><path id="lipClip" d="M-40 -600 H500 V160 H333 C 312 190 272 203 230 203 C 188 203 148 190 127 160 H-40 Z"/></clipPath>
+      </defs>
+      <ellipse cx="230" cy="386" rx="168" ry="12" fill="#00244d" opacity=".45"/>
+      <image href="img/sack.webp" x="80" y="74" width="300" height="316.3"/>
+      <g clip-path="url(#cArm)">
+        <g id="arm" transform="translate(230 100)">
+          <image class="af" href="img/arm-0.webp" x="-44.37" y="-410.35" width="88.74" height="411.51" opacity="1"/>
+          <image class="af" href="img/arm-1.webp" x="-44.37" y="-410.35" width="88.74" height="411.51" opacity="0"/>
+          <image class="af" href="img/arm-2.webp" x="-44.37" y="-410.35" width="88.74" height="411.51" opacity="0"/>
+          <image class="af" href="img/arm-3.webp" x="-44.37" y="-410.35" width="88.74" height="411.51" opacity="0"/>
+          <image class="af" href="img/arm-4.webp" x="-44.37" y="-410.35" width="88.74" height="411.51" opacity="0"/>
+          <image class="af" href="img/arm-5.webp" x="-44.37" y="-410.35" width="88.74" height="411.51" opacity="0"/>
+        </g>
+      </g>
+      <g id="card" opacity="0">
+        <rect x="-150" y="-44" width="300" height="88" rx="6" fill="#ffffff" stroke="#afcad8" stroke-width="2"/>
+        <path d="M-150 0 H150" stroke="#e4eff5" stroke-width="1.5"/>
+        <text id="cardName" x="0" y="2" text-anchor="middle" dominant-baseline="central" font-weight="800" font-size="40" fill="#004899"></text>
+      </g>
+    </svg>
+  </figure>
+</section>
+
+<section class="controls">
+  <button id="drawBtn" class="main" type="button">Verlosung starten</button>
+  <div class="minor">
+    <button id="lateBtn" class="ghost" type="button" hidden>+ Kundengeschenk nachträglich hinzufügen</button>
+    <button id="undoBtn" class="ghost" type="button" hidden>Letzte Ziehung rückgängig</button>
+  </div>
+  <aside class="hint" aria-label="Hinweise">
+    <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 9.5v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="11" cy="6.3" r="1.3" fill="currentColor"/></svg>
+    <div>
+      <p id="status" role="status" hidden></p>
+      <ul>
+        <li>Kugel = Nummer des Kundengeschenks.</li>
+        <li>Zuerst bekommt jede Person ein Geschenk, danach entscheidet der Zufall, höchstens zwei pro Person.</li>
+        <li>Nachträglich hinzugefügte Geschenke kommen am Schluss in die Trommel.</li>
+      </ul>
+    </div>
+  </aside>
+</section>
+
+</div></div>
+<div class="low"><div class="wrap">
+<section class="lower">
+  <div class="panel">
+    <h2>Gezogen<span id="drawnCount"></span></h2>
+    <ol id="tray"></ol>
+    <p id="trayEmpty" class="empty">Die gezogenen Kugeln landen hier, jeweils mit dem Namen dazu.</p>
+  </div>
+  <div class="panel giftPanel">
+    <div id="giftSetup" class="stepper">
+      <label for="giftCount">Anzahl Kundengeschenke, die verlost werden</label>
+      <button id="giftMinus" type="button" aria-label="Ein Geschenk weniger">−</button>
+      <input id="giftCount" type="number" min="1" max="99" inputmode="numeric">
+      <button id="giftPlus" type="button" aria-label="Ein Geschenk mehr">+</button>
+    </div>
+    <p id="giftInfo" hidden></p>
+  </div>
+  <div class="panel">
+    <h2>Team<span id="teamCount"></span></h2>
+    <ul id="people"></ul>
+    <form id="addForm">
+      <input id="newName" placeholder="Name hinzufügen" autocomplete="off" maxlength="60" aria-label="Neuer Name">
+      <button type="submit">Hinzufügen</button>
+    </form>
+    <button id="defaultsBtn" class="link" type="button">Standardliste laden</button>
+    <p id="teamNote"></p>
+  </div>
+</section>
+</div></div>
+<div id="confetti" aria-hidden="true"></div>
+<noscript><p style="text-align:center">Für das Kundengeschenke-Lotto muss JavaScript eingeschaltet sein.</p></noscript>
+
+<script>
+{
+const DEFAULT_NAMES = ['Werner B.','Werni S.','Jens','Beat H.','Fabio','Ivo','Paul','Beat Z.','Roland','Beat G.','Timo','Andreas','Marcel','Fabia','Philipp','Dani','Manuel','Koni','Bernard','Adrian','Brigitt','Roli'];
+const DEFAULT_TOTAL = 22;
+const MAX_PER = 2;
+const KEY = 'geschenk-lotto-v1';
+const NS = 'http://www.w3.org/2000/svg';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const T_SPIN = RM ? 0.8 : 3.5, T_EXIT = RM ? 0.8 : 2;
+const A_DIVE = 0.2 * T_SPIN, A_GRAB = 0.87 * T_SPIN, A_PULL = T_SPIN + 0.6 * T_EXIT, END = T_SPIN + T_EXIT;
+const B_GATE = T_SPIN + 0.15 * T_EXIT, B_RAIL = T_SPIN + 0.85 * T_EXIT;
+const C = {x: 185, y: 170, R: 125, RI: 119};
+const GATE = {x: 281, y: 250}, HOLD = {x: 418, y: 330, r: 34};
+const ARM_X = 230, ARM_REST = 100, ARM_IN = 262, ARM_TOP = 96, ARM_OUT = -30, CARD = {x: 230, y: 58, s: 0.9};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const range = n => Array.from({length: n}, (_, i) => i + 1);
+const rnd = n => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; };
+const clamp = u => Math.max(0, Math.min(1, u));
+const lerp = (a, b, u) => a + (b - a) * u;
+const eio = u => { u = clamp(u); return u < .5 ? 2 * u * u : 1 - ((-2 * u + 2) ** 2) / 2; };
+const eout = u => { u = clamp(u); return 1 - (1 - u) ** 3; };
+const ein = u => { u = clamp(u); return u ** 3; };
+const eback = u => { u = clamp(u); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * ((u - 1) ** 3) + c1 * ((u - 1) ** 2); };
+
+/* ---------- Zustand ---------- */
+function fresh() {
+  return {v: 1, total: DEFAULT_TOTAL, late: [], started: false,
+    people: DEFAULT_NAMES.map((name, i) => ({id: 'p' + (i + 1), name})), draws: [], seq: DEFAULT_NAMES.length + 1};
+}
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (s && s.v === 1 && Array.isArray(s.people) && Array.isArray(s.draws) && Array.isArray(s.late)) {
+      const people = s.people.filter(p => p && typeof p.id === 'string' && typeof p.name === 'string');
+      const ids = new Set(people.map(p => p.id));
+      const total = Math.min(99, Math.max(1, parseInt(s.total) || 1));
+      const late = s.late.filter(n => Number.isInteger(n) && n > total);
+      const valid = new Set([...range(total), ...late]);
+      const seen = new Set();
+      const draws = s.draws.filter(d => d && ids.has(d.pid) && valid.has(d.ball) && !seen.has(d.ball) && seen.add(d.ball));
+      const maxId = Math.max(0, ...people.map(p => parseInt(p.id.slice(1)) || 0));
+      return {v: 1, total, late, started: !!s.started, people, draws, seq: Math.max(parseInt(s.seq) || 0, maxId + 1)};
+    }
+  } catch (e) {}
+  return fresh();
+}
+let S = load();
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+let anim = null, heldEl = null, armY = ARM_REST, cardPid = null, flashMsg = '', flashT = 0;
+const visDraws = () => anim ? S.draws.filter(d => d !== anim.draw) : S.draws;
+const person = id => S.people.find(p => p.id === id);
+const nameOf = id => (person(id) || {}).name || '';
+const isLate = n => S.late.includes(n);
+const totalBalls = () => S.total + S.late.length;
+const drawnSet = () => new Set(S.draws.map(d => d.ball));
+const origLeft = () => { const d = drawnSet(); return range(S.total).filter(n => !d.has(n)); };
+const lateLeft = () => { const d = drawnSet(); return S.late.filter(n => !d.has(n)); };
+const pool = () => { const o = origLeft(); return o.length ? o : lateLeft(); };
+const waiting = () => origLeft().length ? lateLeft() : [];
+const count = (pid, list = S.draws) => list.reduce((c, d) => c + (d.pid === pid), 0);
+function pick() {
+  const el = S.people.filter(p => count(p.id) < MAX_PER);
+  if (!el.length) return null;
+  const m = Math.min(...el.map(p => count(p.id)));
+  const c = el.filter(p => count(p.id) === m);
+  return c[rnd(c.length)];
+}
+
+/* ---------- Trommel ---------- */
+const ballLayer = $('balls'), outLayer = $('out');
+const meridians = [$('m0'), $('m1'), $('m2')];
+const crank = $('crank'), rail = $('rail'), railOuter = $('railOuter'), gate = $('gate');
+const railLen = rail.getTotalLength();
+const railEnd = rail.getPointAtLength(railLen);
+let balls = [], rb = 20, phase = 0, sleeping = false, quiet = 0;
+
+function makeBall(n, r) {
+  const g = document.createElementNS(NS, 'g');
+  g.setAttribute('class', 'ball');
+  const c = document.createElementNS(NS, 'circle');
+  c.setAttribute('fill', isLate(n) ? 'url(#gBallG)' : 'url(#gBallW)');
+  const t = document.createElementNS(NS, 'text');
+  t.textContent = n;
+  t.setAttribute('text-anchor', 'middle');
+  t.setAttribute('dominant-baseline', 'central');
+  t.setAttribute('fill', isLate(n) ? '#4d4718' : '#004899');
+  g.append(c, t);
+  sizeBall(g, r);
+  return g;
+}
+function sizeBall(g, r) {
+  g.firstChild.setAttribute('r', r);
+  g.lastChild.setAttribute('font-size', (r * (String(g.lastChild.textContent).length > 1 ? 0.95 : 1.1)).toFixed(1));
+  g.lastChild.setAttribute('y', (r * 0.04).toFixed(1));
+}
+const radiusFor = n => Math.max(7, Math.min(20, C.RI * Math.sqrt(0.36 / Math.max(n, 1))));
+
+function syncDrum() {
+  const want = new Set(pool());
+  if (anim && !anim.exited) want.add(anim.draw.ball);
+  balls = balls.filter(b => { if (want.has(b.n)) return true; b.el.remove(); return false; });
+  const have = new Set(balls.map(b => b.n));
+  rb = radiusFor(want.size);
+  for (const n of [...want].sort((a, b) => a - b)) {
+    if (have.has(n)) continue;
+    const a = Math.random() * Math.PI * 2, d = Math.sqrt(Math.random()) * (C.RI - rb) * 0.8;
+    const b = {n, x: C.x + Math.cos(a) * d, y: C.y + Math.sin(a) * d - 20, vx: (Math.random() - .5) * 200, vy: 0, el: makeBall(n, rb)};
+    ballLayer.append(b.el);
+    balls.push(b);
+  }
+  balls.forEach(b => sizeBall(b.el, rb));
+  railOuter.setAttribute('stroke-width', 2 * rb + 10);
+  rail.setAttribute('stroke-width', 2 * rb + 2);
+  gate.setAttribute('r', rb + 5);
+  sleeping = false; quiet = 0;
+  placeBalls();
+}
+function physics(dt, omega, mixing) {
+  const R = C.RI - rb, g = 1500, min = 2 * rb, min2 = min * min;
+  for (const b of balls) {
+    b.vy += g * dt;
+    if (mixing) {
+      if (b.y > C.y + 0.15 * C.RI) b.vy -= 3400 * dt * (0.6 + Math.random() * 0.8);
+      b.vx += (Math.random() - .5) * 5200 * dt;
+    }
+    b.x += b.vx * dt; b.y += b.vy * dt;
+  }
+  for (let i = 0; i < balls.length; i++) {
+    const a = balls[i];
+    for (let j = i + 1; j < balls.length; j++) {
+      const b = balls[j], dx = b.x - a.x, dy = b.y - a.y, d2 = dx * dx + dy * dy;
+      if (d2 >= min2 || d2 < 1e-6) continue;
+      const d = Math.sqrt(d2), nx = dx / d, ny = dy / d, o = (min - d) / 2;
+      a.x -= nx * o; a.y -= ny * o; b.x += nx * o; b.y += ny * o;
+      const rv = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+      if (rv < 0) { const imp = -1.85 * rv / 2; a.vx -= imp * nx; a.vy -= imp * ny; b.vx += imp * nx; b.vy += imp * ny; }
+    }
+  }
+  const damp = mixing ? 0.999 : (quiet > 0.9 ? 0.94 : 0.992);
+  for (const b of balls) {
+    const dx = b.x - C.x, dy = b.y - C.y, d = Math.hypot(dx, dy);
+    if (d > R) {
+      const nx = dx / d, ny = dy / d;
+      b.x = C.x + nx * R; b.y = C.y + ny * R;
+      const vn = b.vx * nx + b.vy * ny;
+      if (vn > 0) { b.vx -= 1.7 * vn * nx; b.vy -= 1.7 * vn * ny; }
+      if (omega) { const tx = -ny, ty = nx, vt = b.vx * tx + b.vy * ty, w = omega * C.RI; b.vx += (w - vt) * 0.25 * tx; b.vy += (w - vt) * 0.25 * ty; }
+    }
+    b.vx *= damp; b.vy *= damp;
+    const sp = Math.hypot(b.vx, b.vy);
+    if (sp > 1100) { b.vx *= 1100 / sp; b.vy *= 1100 / sp; }
+  }
+}
+function placeBalls() { for (const b of balls) b.el.setAttribute('transform', `translate(${b.x.toFixed(1)} ${b.y.toFixed(1)})`); }
+function drawCage() {
+  meridians.forEach((m, k) => m.setAttribute('ry', (C.R * Math.abs(Math.cos(phase + k * Math.PI / 3))).toFixed(1)));
+  crank.setAttribute('transform', `rotate(${(phase * 57.2958).toFixed(1)} 318 170)`);
+}
+const omegaAt = t => t >= T_SPIN ? 0 : 5 * Math.min(1, t / 0.4, (T_SPIN - t) / 0.5);
+
+/* ---------- Sack ---------- */
+const arm = $('arm'), card = $('card'), cardName = $('cardName');
+function setArm(x, y, r) { armY = y; arm.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${r.toFixed(2)} 0 -300)`); }
+// Bildfolge des Arms: 0 offen, 1 links greifend, 2 rechts grabend, 3 halb zu, 4 Zettel greifen, 5 Zettel halten
+const armFrames = [...arm.querySelectorAll('.af')], FRAME_FADE = 0.08;
+let frameCur = 0, framePrev = -1, frameAt = 0;
+function showFrame(f, instant) {
+  const now = performance.now() / 1000;
+  if (f !== frameCur) { framePrev = frameCur; frameCur = f; frameAt = now; arm.appendChild(armFrames[f]); }
+  if (instant) framePrev = -1;
+  const u = framePrev < 0 ? 1 : Math.min(1, (now - frameAt) / FRAME_FADE);
+  armFrames.forEach((el, i) => el.setAttribute('opacity', i === frameCur ? u.toFixed(2) : (i === framePrev && u < 1 ? 1 : 0)));
+  if (u >= 1) framePrev = -1;
+}
+// Suchbewegung im Sack: zufällige Griffe nach links, rechts, tiefer und höher, jeder mit passender Handhaltung
+function rummagePlan(t0, t1) {
+  const P = [{t: t0, x: 0, y: ARM_IN, r: 0, f: 0}];
+  let t = t0;
+  while (t1 - t > 0.2) {
+    const last = P[P.length - 1];
+    t = Math.min(t1, t + 0.28 + Math.random() * 0.16);
+    if (t1 - t < 0.2) t = t1;
+    const x = (Math.random() * 2 - 1) * 24, y = ARM_IN - 4 - Math.random() * 50, r = -x * 0.16 + (Math.random() * 2 - 1) * 2;
+    const dx = x - last.x;
+    let f = Math.abs(dx) > 10 ? (dx < 0 ? 1 : 2) : (y < last.y ? 3 : 0);
+    if (f === last.f) f = (f + 1 + Math.floor(Math.random() * 3)) % 4;
+    P.push({t, x, y, r, f});
+  }
+  return P;
+}
+function setCardText(name) {
+  cardName.textContent = name;
+  cardName.setAttribute('font-size', Math.min(46, 268 / (Math.max(name.length, 4) * 0.6)).toFixed(1));
+}
+function placeCard(x, y, s, r, o) {
+  card.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(1)}) scale(${s.toFixed(3)})`);
+  card.setAttribute('opacity', o);
+}
+
+/* ---------- Ruhezustand (nach Laden, Rückgängig, Löschen) ---------- */
+function idleScene() {
+  const vd = visDraws(), last = vd[vd.length - 1];
+  if (heldEl) { heldEl.remove(); heldEl = null; }
+  if (last) {
+    heldEl = makeBall(last.ball, HOLD.r);
+    heldEl.setAttribute('transform', `translate(${HOLD.x} ${HOLD.y})`);
+    outLayer.append(heldEl);
+    setArm(ARM_X, ARM_OUT, 0);
+    setCardText(nameOf(last.pid)); cardPid = last.pid;
+    placeCard(CARD.x, CARD.y, CARD.s, -2, 1);
+  } else {
+    setArm(ARM_X, ARM_REST, 0);
+    cardPid = null;
+    placeCard(CARD.x, CARD.y, CARD.s, -2, 0);
+  }
+  showFrame(0, true);
+}
+
+/* ---------- Ziehung ---------- */
+function draw() {
+  if (anim) return;
+  if (!S.people.length) { flash('Erfasse zuerst die Namen im Team.'); return; }
+  const p = pool(), who = pick();
+  if (!p.length || !who) { render(); return; }
+  S.started = true;
+  const d = {ball: p[rnd(p.length)], pid: who.id, at: Date.now()};
+  S.draws.push(d);
+  save();
+  anim = {draw: d, t0: performance.now(), exited: false, cardSet: false, yStart: armY, cardWas: cardPid !== null, held: heldEl, out: null, plan: rummagePlan(A_DIVE, A_GRAB)};
+  heldEl = null;
+  syncDrum();
+  render();
+}
+function animate(t) {
+  const d = anim.draw;
+  if (anim.held) {
+    if (t < 0.3) anim.held.setAttribute('opacity', (1 - t / 0.3).toFixed(2));
+    else { anim.held.remove(); anim.held = null; }
+  }
+  // Arm
+  let x = ARM_X, y, r = 0, f = 0;
+  const P = anim.plan;
+  if (t < A_DIVE) y = lerp(anim.yStart, ARM_IN, eio(t / A_DIVE));
+  else if (t < A_GRAB) {
+    let k = 0; while (k < P.length - 2 && P[k + 1].t <= t) k++;
+    const a = P[k], b = P[k + 1], u = eio(clamp((t - a.t) / (b.t - a.t)));
+    x = ARM_X + lerp(a.x, b.x, u); y = lerp(a.y, b.y, u); r = lerp(a.r, b.r, u); f = b.f;
+  } else if (t < T_SPIN) {
+    // tief greifen und den Zettel fassen
+    const e = P[P.length - 1], u = eio((t - A_GRAB) / (T_SPIN - A_GRAB));
+    x = ARM_X + lerp(e.x, 0, u); y = lerp(e.y, ARM_IN + 4, u) - 6 * Math.sin(Math.PI * u); r = lerp(e.r, 0, u); f = 4;
+  } else if (t < A_PULL) { y = lerp(ARM_IN + 4, ARM_TOP, eio((t - T_SPIN) / (A_PULL - T_SPIN))); f = 5; }
+  else { y = lerp(ARM_TOP, ARM_OUT, eio((t - A_PULL) / (END - A_PULL))); f = 3; }
+  setArm(x, y, r);
+  showFrame(f);
+  // Zettel
+  if (t < A_PULL) {
+    card.setAttribute('opacity', anim.cardWas && t < 0.3 ? (1 - t / 0.3).toFixed(2) : 0);
+  } else {
+    if (!anim.cardSet) { setCardText(nameOf(d.pid)); cardPid = d.pid; anim.cardSet = true; }
+    const u = (t - A_PULL) / (END - A_PULL), e = eout(u);
+    placeCard(lerp(ARM_X + 16, CARD.x, e), lerp(ARM_TOP - 50, CARD.y, e), lerp(0.12, CARD.s, eback(u)), lerp(14, -2, e), 1);
+  }
+  // Kugel
+  if (t >= T_SPIN && !anim.exited) {
+    anim.exited = true;
+    const i = balls.findIndex(b => b.n === d.ball);
+    let el, x0 = GATE.x, y0 = GATE.y;
+    if (i >= 0) { el = balls[i].el; x0 = balls[i].x; y0 = balls[i].y; balls.splice(i, 1); }
+    else el = makeBall(d.ball, rb);
+    outLayer.append(el);
+    anim.out = {el, x0, y0, r: rb, turns: Math.max(1, Math.round(railLen / (2 * Math.PI * rb)))};
+    sleeping = false;
+  }
+  if (anim.out) {
+    const o = anim.out;
+    let bx, by, rot = 0, sc = 1;
+    if (t < B_GATE) { const u = eio((t - T_SPIN) / (B_GATE - T_SPIN)); bx = lerp(o.x0, GATE.x, u); by = lerp(o.y0, GATE.y, u); }
+    else if (t < B_RAIL) {
+      const u = (t - B_GATE) / (B_RAIL - B_GATE), s = railLen * eio(u), pt = rail.getPointAtLength(s);
+      bx = pt.x; by = pt.y; rot = (s / railLen) * o.turns * 360;
+    } else {
+      const u = (t - B_RAIL) / (END - B_RAIL);
+      bx = lerp(railEnd.x, HOLD.x, eout(u)); by = lerp(railEnd.y, HOLD.y, eout(u));
+      sc = lerp(1, HOLD.r / o.r, eback(u)); rot = 0;
+    }
+    o.el.setAttribute('transform', `translate(${bx.toFixed(1)} ${by.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${sc.toFixed(3)})`);
+  }
+  if (t >= END) reveal();
+}
+function reveal() {
+  const o = anim.out;
+  if (o) { o.el.setAttribute('transform', `translate(${HOLD.x} ${HOLD.y}) scale(${(HOLD.r / o.r).toFixed(3)})`); heldEl = o.el; }
+  if (anim.held) anim.held.remove();
+  setArm(ARM_X, ARM_OUT, 0);
+  showFrame(0, true);
+  setCardText(nameOf(anim.draw.pid)); cardPid = anim.draw.pid;
+  placeCard(CARD.x, CARD.y, CARD.s, -2, 1);
+  anim = null;
+  render(true);
+  const done = !pool().length;
+  celebrate(done ? 220 : 90);
+}
+
+/* ---------- Konfetti ---------- */
+function celebrate(n) {
+  if (RM) return;
+  const box = $('confetti'), W = innerWidth, H = innerHeight;
+  const cols = ['#e9e3ae', '#ffffff', '#afcad8', '#c76570', '#61a485', '#cb7f49'];
+  for (let i = 0; i < n; i++) {
+    const e = document.createElement('i');
+    e.style.left = (Math.random() * W) + 'px';
+    e.style.width = (6 + Math.random() * 8) + 'px';
+    e.style.height = (10 + Math.random() * 10) + 'px';
+    e.style.background = cols[i % cols.length];
+    box.append(e);
+    const dx = (Math.random() - .5) * 260, rot = (Math.random() - .5) * 1080;
+    const a = e.animate([{transform: 'translate(0,-40px) rotate(0deg)'}, {transform: `translate(${dx}px,${H + 40}px) rotate(${rot}deg)`}],
+      {duration: 2200 + Math.random() * 1800, delay: Math.random() * 350, easing: 'cubic-bezier(.25,.6,.45,1)'});
+    a.onfinish = () => e.remove();
+  }
+}
+
+/* ---------- Anzeige ---------- */
+const drawBtn = $('drawBtn'), statusEl = $('status');
+function flash(msg) { flashMsg = msg; clearTimeout(flashT); flashT = setTimeout(() => { flashMsg = ''; render(); }, 4500); render(); }
+function statusText() {
+  if (flashMsg) return [flashMsg, true];
+  const n = S.people.length;
+  if (!S.started) {
+    if (!n) return ['Erfasse zuerst die Namen im Team.', true];
+    if (S.total > n * MAX_PER) return [`Mit ${n} Namen gehen höchstens ${n * MAX_PER} Geschenke weg (höchstens zwei pro Person).`, true];
+    if (S.total < n) { const k = n - S.total; return [`Weniger Geschenke als Namen: ${k} ${k === 1 ? 'Person geht' : 'Personen gehen'} leer aus.`, false]; }
+    return ['', false];
+  }
+  if (anim) return ['', false];
+  if (!pool().length) return ['Alle Kundengeschenke sind verteilt.', false];
+  if (!pick()) return ['Alle haben schon zwei Geschenke. Füge Namen hinzu, um weiterzuziehen.', true];
+  return ['', false];
+}
+function render(pop) {
+  const vd = visDraws(), last = vd[vd.length - 1], tb = totalBalls(), n = S.people.length;
+  let k, nm, sub;
+  if (anim) { k = `Ziehung ${S.draws.length} von ${tb}`; nm = '…'; sub = ''; }
+  else if (!S.started) { k = ''; nm = 'Kundengeschenke-Lotto'; sub = `${S.total} ${S.total === 1 ? 'Kundengeschenk' : 'Kundengeschenke'} für ${n} ${n === 1 ? 'Person' : 'Personen'}`; }
+  else if (last) { k = (!pool().length ? 'Letzte Ziehung · ' : '') + `Ziehung ${vd.length} von ${tb}`; nm = nameOf(last.pid); sub = ""; }
+  else { k = 'Bereit'; nm = 'Kundengeschenke-Lotto'; sub = 'Weiter mit «Nächste Ziehung»'; }
+  $('kicker').textContent = k; $('heroName').textContent = nm; $('heroSub').textContent = sub;
+  if (pop && !RM) $('heroName').animate([{transform: 'scale(.6)', opacity: 0}, {transform: 'scale(1.06)', opacity: 1, offset: .7}, {transform: 'scale(1)'}], {duration: 650, easing: 'ease-out'});
+
+  const [msg, warn] = statusText();
+  statusEl.textContent = msg; statusEl.hidden = !msg; statusEl.classList.toggle('warn', warn);
+  drawBtn.textContent = !S.started ? 'Verlosung starten' : anim ? 'Ziehung läuft …' : 'Nächste Ziehung';
+  drawBtn.disabled = !!anim || !n || (S.started && (!pool().length || !pick()));
+
+  $('lateBtn').hidden = !S.started; $('lateBtn').disabled = !!anim;
+  $('undoBtn').hidden = !S.started || !S.draws.length; $('undoBtn').disabled = !!anim;
+  $('resetBtn').hidden = !S.started; $('resetBtn').disabled = !!anim;
+  $('giftSetup').classList.toggle('locked', S.started);
+  for (const id of ['giftMinus', 'giftPlus', 'giftCount']) $(id).disabled = S.started;
+  $('giftInfo').hidden = !S.started;
+  $('giftInfo').textContent = (S.late.length ? `+ ${S.late.length} nachträglich hinzugefügt. ` : '') + 'Weitere Geschenke: Über den Button oben «Kundengeschenk nachträglich hinzufügen».';
+  if (document.activeElement !== $('giftCount')) $('giftCount').value = S.total;
+  $('defaultsBtn').hidden = S.started;
+  $('teamCount').textContent = n;
+  $('drawnCount').textContent = `${vd.length} von ${tb}`;
+
+  const tray = $('tray');
+  tray.innerHTML = vd.map((d, i) => `<li class="${i === vd.length - 1 && pop ? 'new' : ''}"><span class="b${isLate(d.ball) ? ' late' : ''}">${d.ball}</span><span class="who">${esc(nameOf(d.pid))}</span></li>`).join('')
+    + waiting().map(b => `<li class="wait"><span class="b late">${b}</span><span class="who">Nachträglich, kommt am Schluss</span><button class="x" type="button" data-late="${b}" aria-label="Kugel ${b} entfernen">×</button></li>`).join('');
+  $('trayEmpty').hidden = tray.children.length > 0;
+  updateChips();
+}
+function updateChips() {
+  const vd = visDraws();
+  for (const li of $('people').children) {
+    const ch = li.querySelector('.chips');
+    if (ch) ch.innerHTML = vd.filter(d => d.pid === li.dataset.id).map(d => `<span class="b sm${isLate(d.ball) ? ' late' : ''}">${d.ball}</span>`).join('');
+  }
+}
+function renderPeople() {
+  $('people').innerHTML = S.people.map(p => `<li data-id="${esc(p.id)}"><input class="nm" value="${esc(p.name)}" maxlength="60" aria-label="Name"><span class="chips"></span><button class="del" type="button" aria-label="${esc(p.name)} löschen">×</button></li>`).join('');
+  updateChips();
+}
+
+/* ---------- Bedienung ---------- */
+function twoStep(btn, label, action) {
+  if (btn.dataset.armed) { clearTimeout(+btn.dataset.armed); delete btn.dataset.armed; btn.textContent = btn.dataset.label; action(); return; }
+  btn.dataset.label = btn.textContent;
+  btn.textContent = label;
+  btn.dataset.armed = setTimeout(() => { delete btn.dataset.armed; btn.textContent = btn.dataset.label; }, 4000);
+}
+function afterChange() { save(); syncDrum(); idleScene(); renderPeople(); render(); }
+function removePerson(id) { S.people = S.people.filter(p => p.id !== id); S.draws = S.draws.filter(d => d.pid !== id); afterChange(); }
+function addNames(list) {
+  const have = new Set(S.people.map(p => p.name.toLowerCase()));
+  let added = 0, dup = 0;
+  for (const raw of list) {
+    const name = raw.trim().slice(0, 60);
+    if (!name) continue;
+    if (have.has(name.toLowerCase())) { dup++; continue; }
+    have.add(name.toLowerCase());
+    S.people.push({id: 'p' + S.seq++, name});
+    added++;
+  }
+  save(); renderPeople(); render();
+  return [added, dup];
+}
+function setTotal(v) {
+  v = Math.min(99, Math.max(1, parseInt(v) || 1));
+  if (S.started || v === S.total) { $('giftCount').value = S.total; return; }
+  S.total = v; save(); syncDrum(); render();
+}
+
+drawBtn.addEventListener('click', draw);
+$('lateBtn').addEventListener('click', () => {
+  if (anim) return;
+  const n = Math.max(S.total, ...S.late) + 1;
+  S.late.push(n); save(); syncDrum(); render();
+  flash(origLeft().length ? `Kugel ${n} ist dabei und kommt am Schluss in die Trommel.` : `Kugel ${n} ist in der Trommel.`);
+});
+$('undoBtn').addEventListener('click', e => twoStep(e.currentTarget, 'Wirklich rückgängig?', () => {
+  if (anim || !S.draws.length) return;
+  S.draws.pop(); afterChange();
+}));
+$('resetBtn').addEventListener('click', e => twoStep(e.currentTarget, 'Alles zurücksetzen?', () => {
+  if (anim) return;
+  S.draws = []; S.late = []; S.started = false; afterChange();
+}));
+$('defaultsBtn').addEventListener('click', e => twoStep(e.currentTarget, 'Liste wirklich ersetzen?', () => {
+  if (S.started) return;
+  S.people = DEFAULT_NAMES.map(name => ({id: 'p' + S.seq++, name}));
+  afterChange();
+  $('teamNote').textContent = `Standardliste mit ${DEFAULT_NAMES.length} Namen geladen.`;
+}));
+$('giftMinus').addEventListener('click', () => setTotal(S.total - 1));
+$('giftPlus').addEventListener('click', () => setTotal(S.total + 1));
+$('giftCount').addEventListener('change', e => setTotal(e.target.value));
+$('tray').addEventListener('click', e => {
+  const b = e.target.closest('[data-late]');
+  if (!b || anim) return;
+  const n = +b.dataset.late;
+  if (drawnSet().has(n)) return;
+  S.late = S.late.filter(x => x !== n); save(); syncDrum(); render();
+});
+$('addForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const inp = $('newName'), [a, d] = addNames([inp.value]);
+  $('teamNote').textContent = d ? 'Diesen Namen gibt es schon.' : '';
+  if (a) inp.value = '';
+  inp.focus();
+});
+const people = $('people');
+people.addEventListener('focusin', e => { if (e.target.classList.contains('nm')) e.target.dataset.old = e.target.value; });
+people.addEventListener('input', e => {
+  if (!e.target.classList.contains('nm')) return;
+  const li = e.target.closest('li'), p = person(li.dataset.id);
+  if (!p || !e.target.value.trim()) return;
+  p.name = e.target.value.trim().slice(0, 60);
+  li.querySelector('.del').setAttribute('aria-label', p.name + ' löschen');
+  if (cardPid === p.id && !anim) setCardText(p.name);
+  save(); render();
+});
+people.addEventListener('change', e => {
+  if (!e.target.classList.contains('nm')) return;
+  const p = person(e.target.closest('li').dataset.id);
+  if (!p) return;
+  if (!e.target.value.trim()) e.target.value = e.target.dataset.old || p.name;
+  p.name = e.target.value.trim().slice(0, 60);
+  e.target.value = p.name;
+  save(); render();
+});
+people.addEventListener('click', e => {
+  const li = e.target.closest('li');
+  if (!li) return;
+  const id = li.dataset.id, p = person(id);
+  if (e.target.closest('.del')) {
+    if (anim) { flash('Warte, bis die Ziehung fertig ist.'); return; }
+    const mine = S.draws.filter(d => d.pid === id).map(d => d.ball);
+    if (!mine.length) { removePerson(id); return; }
+    li.innerHTML = `<div class="confirm"><span>${esc(p.name)} hat ${mine.length === 1 ? 'Kugel' : 'die Kugeln'} ${mine.join(' und ')}. Beim Löschen ${mine.length === 1 ? 'kommt sie' : 'kommen sie'} zurück in die Trommel.</span><button class="yes" type="button">Löschen</button><button class="no" type="button">Abbrechen</button></div>`;
+    li.querySelector('.no').focus();
+  } else if (e.target.closest('.yes')) { if (!anim) removePerson(id); }
+  else if (e.target.closest('.no')) renderPeople();
+});
+
+const fsBtn = $('fsBtn');
+fsBtn.hidden = !document.fullscreenEnabled;
+fsBtn.addEventListener('click', () => {
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  else document.documentElement.requestFullscreen().catch(() => {});
+});
+document.addEventListener('fullscreenchange', () => { fsBtn.textContent = document.fullscreenElement ? 'Vollbild beenden' : 'Vollbild'; });
+document.addEventListener('keydown', e => {
+  if ((e.code === 'Space' || e.key === 'Enter') && !e.target.closest('input,textarea,button,summary,select,a')) { e.preventDefault(); if (!drawBtn.disabled) draw(); }
+});
+
+/* ---------- Start ---------- */
+let lastT = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, (now - lastT) / 1000);
+  lastT = now;
+  let omega = 0;
+  if (anim) { const t = (now - anim.t0) / 1000; omega = omegaAt(t); animate(t); }
+  const mixing = omega > 1;
+  if (omega) { phase += omega * dt * 0.55; drawCage(); }
+  if (!sleeping) {
+    for (let i = 0; i < 3; i++) physics(dt / 3, omega, mixing);
+    placeBalls();
+    // Sobald die Trommel steht: kurz auslaufen lassen, dann Kugeln einfrieren (kein Zittern)
+    quiet = mixing ? 0 : quiet + dt;
+    if (quiet > 1.8) sleeping = true;
+  }
+  requestAnimationFrame(frame);
+}
+syncDrum();
+drawCage();
+idleScene();
+renderPeople();
+render();
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
